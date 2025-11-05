@@ -1,0 +1,138 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+
+		<h:form id="form">
+
+
+			<p:toolbar style="margin-bottom:10px;">
+				<p:toolbarGroup align="left">
+					<p:commandButton value="Ajouter" icon="pi pi-plus"
+						actionListener="#{serviceBean.prepareAjout}" update=":formDialog"
+						oncomplete="PF('dlgService').show();"
+						styleClass="ui-button-success" />
+				</p:toolbarGroup>
+
+				<p:toolbarGroup align="right">
+					<p:commandButton value="#{serviceBean.deleteButtonText}" icon="pi pi-trash"
+						id="deleteSelectedService"
+						actionListener="#{serviceBean.supprimerSelection}"
+						update=":form:table" styleClass="ui-button-danger"
+						disabled="#{!serviceBean.hasSelection()}" >
+						<p:confirm header="Confirmation"
+						message="Delete the selected Service?"
+						icon="pi pi-exclamation-triangle" />
+						</p:commandButton>
+				</p:toolbarGroup>
+			</p:toolbar>
+
+			<p:dataTable id="table" paginator="true" rows="10"
+				widgetVar="dtService" value="#{serviceBean.listDesServices}"
+				var="service" selectionRowMode="add" selectionMode="multiple"
+				scrollable="true" selection="#{serviceBean.selection}"
+				rowKey="#{service.id}">
+
+				        <f:facet name="header">
+                <div class="Moyen-table-header">
+                    <span style="font-weight: bold;">Service</span>
+                    <span class="filter-container ui-input-icon-left"> <i class="pi pi-search"></i>
+                        <p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('dtService').filter())" placeholder="Search" />
+                    </span>
+                </div>
+         </f:facet>
+				
+				<p:ajax event="rowSelect" update=":form:deleteSelectedService" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedService" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedService" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedService" />
+				<p:ajax event="toggleSelect" update=":form:deleteSelectedService" />
+
+                <p:column selectionMode="multiple" />
+                
+				<p:column headerText="id" filterBy="#{service.id}"
+					sortBy="#{service.id}">
+                #{service.id}
+            </p:column>
+				<p:column headerText="Nom" filterBy="#{service.nom}"
+					sortBy="#{service.nom}">
+                #{service.nom}
+            </p:column>
+				<p:column headerText="Prenom" filterBy="#{service.description}"
+					sortBy="#{service.description}">
+                #{service.description}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{serviceBean.prepareEdit(service)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="if (!args.validationFailed) PF('dlgService').hide();" />
+
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{serviceBean.delete(service)}"
+						update=":form:table" styleClass="ui-button-danger me-1" >
+						<p:confirm header="Confirmation"
+						message="Delete the selected Service?"
+						icon="pi pi-exclamation-triangle" />
+						</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+
+
+		<p:dialog header="Ajouter une Agence" widgetVar="dlgService"
+			modal="true" resizable="false" closable="true">
+			<h:form id="formDialog">
+				<h:panelGrid columns="2" cellpadding="5">
+
+					<h:outputLabel for="nomDuService" value="Nom du Service*:" />
+					<p:inputText id="nomDuService"
+						value="#{serviceBean.currentService.nom}"
+						 required="true"
+					 />
+
+					<h:outputLabel for="desciption" value="Desciption" />
+
+					<p:inputText id="desciption"
+						value="#{serviceBean.currentService.description}" 
+						required="true"
+					 />
+
+				</h:panelGrid>
+
+				<p:separator />
+
+				<p:commandButton value="Enregistrer" icon="pi pi-check"
+					actionListener="#{serviceBean.ajouter}" update=":form:table"
+					oncomplete="PF('dlgService').hide();"
+					styleClass="ui-button-success me-2" />
+
+				<p:commandButton value="Annuler" icon="pi pi-times"
+					onclick="PF('dlgService').hide(); return false;" />
+			</h:form>
+		</p:dialog>
+    <!--  <p:dialog 
+        id="detailDlg" 
+        widgetVar="detailDlgWV"
+        modal="true"
+        resizable="false"
+        >
+        <h:outputText value="this is just a test!"/>
+        </p:dialog> -->   
+	</ui:define>
+</ui:composition>

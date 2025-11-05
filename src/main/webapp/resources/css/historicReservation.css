@@ -1,0 +1,82 @@
+@charset "UTF-8";
+
+    .ticket-container {
+      width: 75%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ticket {
+      background-color: #dadada20;
+      color: #fff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(176, 176, 176, 0.2);
+      transition: background 0.2s ease;
+    }
+
+    .ticket:hover {
+      background-color: #c6c5c520;
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+      .ticket-header div {
+      color: #222338;
+      font-weight: normal;
+      font-size: 13px;
+    }
+
+    .ticket-info {
+      display: flex;
+      color: #222034;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .voyage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .arrow {
+      color: #9fa3d5;
+      font-size: 14px;
+    }
+
+    .etat {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .etat.ok {
+      background-color: #2ecc71;
+      color: #fff;
+    }
+
+    .etat.pending {
+      background-color: #f1c40f;
+      color: #333;
+    }
+
+    .etat.cancelled {
+      background-color: #e74c3c;
+      color: #fff;
+    }

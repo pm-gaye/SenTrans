@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Créer une Compagnie</title>
+
+    <style>
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #f3f7fb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .container {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        width: 400px;
+        padding: 30px 40px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .steps {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #dce4ef;
+        z-index: 1;
+        transform: translateY(-50%);
+      }
+
+      .circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #dce4ef;
+        color: #fff;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        position: relative;
+      }
+
+      .circle.active { background: #007bff; }
+      .circle.completed { background: #0056c9; }
+
+      .step-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 15px;
+      }
+
+      .scroll-area {
+        flex: 1;
+        max-height: 420px;
+        overflow-y: auto;
+        padding-right: 5px;
+        scrollbar-width: thin;
+        scrollbar-color: #d0d7e2 #f3f7fb;
+      }
+
+      .scroll-area::-webkit-scrollbar {
+        width: 6px;
+      }
+      .scroll-area::-webkit-scrollbar-thumb {
+        background-color: #c2c9d6;
+        border-radius: 5px;
+      }
+
+      h2 {
+        color: #003366;
+        font-size: 20px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      label, .form-label {
+        display: block;
+        text-align: left;
+        margin-bottom: 5px;
+        color: #444;
+        font-size: 14px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .btn.prev {
+        background: #fff;
+        color: #007bff;
+        border: 2px solid #007bff;
+      }
+
+      .btn.next {
+        background: #007bff;
+        color: #fff;
+      }
+
+      .btn.next:hover { background: #0056c9; }
+      .btn.prev:hover { background: #007bff; color: #fff; }
+
+      .hidden { display: none; }
+
+      .form-control, .form-select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        font-size: 14px;
+      }
+    </style>
+</h:head>
+
+<h:body>
+  <div class="container">
+    <!-- Étapes -->
+    <div class="steps">
+      <div class="line"></div>
+      <div class="circle active" id="stepCircle1">1</div>
+      <div class="circle" id="stepCircle2">2</div>
+      <div class="circle" id="stepCircle3">3</div>
+    </div>
+
+    <div class="step-labels">
+      <span>Compagnie</span>
+      <span>Admin</span>
+      <span>Résumé</span>
+    </div>
+
+    <div class="scroll-area">
+      <div id="multiForm">
+
+        <!-- ✅ Étape 1 : Compagnie -->
+         <h:form enctype="multipart/form-data" id="formCompagnie">
+        <div class="step-content" id="step1">
+          <h2>Informations de la Compagnie</h2>
+
+         
+            <div class="form-group">
+              <h:outputLabel value="Nom Compagnie*" styleClass="form-label" />
+              <p:inputText styleClass="form-control"
+                           value="#{compSignupBean.compagnie.nom}" />
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Email*" styleClass="form-label" />
+              <p:inputText styleClass="form-control"
+                           value="#{compSignupBean.compagnie.email}" />
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Téléphone*" styleClass="form-label" />
+              <p:inputText styleClass="form-control"
+                           value="#{compSignupBean.compagnie.telephone}" />
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Adresse" styleClass="form-label" />
+              <p:inputText styleClass="form-control"
+                           value="#{compSignupBean.compagnie.adresse}" />
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Numéro Fixe*" styleClass="form-label" />
+              <p:inputText styleClass="form-control"
+                           value="#{compSignupBean.compagnie.numerofixe}" />
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Type de Compagnie*" styleClass="form-label" />
+              <p:selectOneMenu value="#{compSignupBean.compagnie.typeCompagnie.id}"
+                               styleClass="form-select">
+                <f:selectItem itemLabel="Choisir le type" itemValue=""
+                              noSelectionOption="true" />
+                <f:selectItems value="#{compSignupBean.listTypeCompagnies}"
+                               var="it" itemLabel="#{it.libelle}" itemValue="#{it.id}" />
+              </p:selectOneMenu>
+            </div>
+
+            <div class="form-group">
+              <h:outputLabel value="Logo / Photo" styleClass="form-label" />
+              <p:fileUpload value="#{compSignupBean.file}" mode="simple"
+                            styleClass="form-control" skinSimple="true" />
+            </div>
+
+            <div class="buttons">
+              <span></span>
+              <button type="button" class="btn next" onclick="nextStep(1)">Suivant</button>
+            </div>
+       
+        </div>
+
+        <!-- ✅ Étape 2 : Admin -->
+        <div class="step-content hidden" id="step2">
+          <h2>Informations de l’Administrateur</h2>
+
+          <div id="formDialog">
+            <div class="row mb-1">
+              <div class="form-group col">
+                <h:outputLabel value="Prénom" styleClass="form-label" />
+                <p:inputText styleClass="form-control d-block"
+                             required="true"
+                             value="#{compSignupBean.agentCompagnie.prenom}" />
+              </div>
+              <div class="form-group col">
+                <h:outputLabel value="Nom" styleClass="form-label" />
+                <p:inputText styleClass="form-control d-block"
+                             required="true"
+                             value="#{compSignupBean.agentCompagnie.nom}" />
+              </div>
+              
+            </div>
+            
+
+            <div class="row mb-1">
+              <div class="form-group col">
+                <h:outputLabel value="Login" styleClass="form-label" />
+                <p:inputText styleClass="form-control d-block"
+                             required="true"
+                             value="#{compSignupBean.agentCompagnie.login}" />
+              </div>
+              <div class="form-group col">
+                <h:outputLabel value="Mot de Pass" styleClass="form-label" />
+                <p:password id="toggle" 
+ 
+                toggleMask="true" 
+                redisplay="true"
+                styleClass="form-control d-block"
+                required="true" value="#{compSignupBean.agentCompagnie.motdepass}"/>
+
+              </div>
+              <div class="form-group col">
+                <h:outputLabel value="Téléphone" styleClass="form-label" />
+                <p:inputText styleClass="form-control d-block"
+                             required="true"
+                             value="#{compSignupBean.agentCompagnie.telephone}"
+                             	onkeypress="return event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57"/>
+              </div>
+            </div>
+
+            <div class="row mb-1">
+              <div class="form-group col">
+                <h:outputLabel value="Poste" styleClass="form-label" />
+                <p:selectOneMenu styleClass="d-block form-control"
+                                 required="true"
+                                 value="#{compSignupBean.agentCompagnie.poste.id}">
+                  <f:selectItem itemLabel="Choisir le poste" itemValue=""
+                                noSelectionOption="true" />
+                  <f:selectItems value="#{compSignupBean.postes}" var="v"
+                                 itemLabel="#{v.libelle}" itemValue="#{v.id}" />
+                </p:selectOneMenu>
+              </div>
+
+              <div class="form-group col">
+                <h:outputLabel value="Sexe" styleClass="form-label" />
+                <p:selectOneMenu styleClass="d-block form-control"
+                                 value="#{compSignupBean.agentCompagnie.sex}"
+                                 required="true">
+                  <f:selectItem itemLabel="Choisir le sexe" itemValue=""
+                                noSelectionOption="true" />
+                  <f:selectItem itemLabel="Homme" itemValue="M" />
+                  <f:selectItem itemLabel="Femme" itemValue="F" />
+                </p:selectOneMenu>
+              </div>
+            </div>
+
+            <div class="row mb-1">
+            <!-- 
+              <div class="form-group col">
+                <h:outputLabel value="Rôle" styleClass="form-label" />
+                <p:selectOneMenu styleClass="d-block form-control"
+                                 required="true"
+                                 value="#{compSignupBean.agentCompagnie.role.id}">
+                  <f:selectItem itemLabel="Choisir le rôle" itemValue=""
+                                noSelectionOption="true" />
+                  <f:selectItems value="#{compSignupBean.roles}" var="r"
+                                 itemLabel="#{r.nom}" itemValue="#{r.id}" />
+                </p:selectOneMenu>
+              </div>
+               -->
+
+              <div class="form-group col">
+                <h:outputLabel value="Profil" styleClass="form-label" />
+                <p:selectOneMenu styleClass="d-block form-control"
+                                 required="true"
+                                 value="#{compSignupBean.agentCompagnie.profil.id}">
+                  <f:selectItem itemLabel="Choisir le profil" itemValue=""
+                                noSelectionOption="true" />
+                  <f:selectItems value="#{compSignupBean.profiles}" var="p"
+                                 itemLabel="#{p.libelle}" itemValue="#{p.id}" />
+                </p:selectOneMenu>
+              </div>
+            </div>
+
+            <div class="buttons">
+              <button type="button" class="btn prev" onclick="prevStep(2)">Précédent</button>
+              <button type="button" class="btn next" onclick="nextStep(2)">Suivant</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Étape 3 -->
+        <div class="step-content hidden" id="step3">
+          <h2>Résumé des Informations</h2>
+          <p>Vérifiez toutes les informations avant de soumettre.</p>
+
+          <div class="buttons">
+            <button type="button" class="btn prev" onclick="prevStep(3)">Précédent</button>
+       
+            <p:commandButton value="Soumettre"
+                             action="#{compSignupBean.valider}"
+                             styleClass="btn next" />
+             
+          </div>
+         
+        </div>
+</h:form>
+      </div>
+     
+    </div>
+   
+  </div>
+  <!-- ✅ Script -->
+  <h:outputScript target="body">
+  //<![CDATA[
+  function nextStep(current) {
+    const steps = document.querySelectorAll(".circle");
+    const stepContents = document.querySelectorAll(".step-content");
+
+    if (current < steps.length) {
+      steps[current - 1].classList.add("completed");
+      steps[current - 1].classList.remove("active");
+      steps[current].classList.add("active");
+
+      stepContents[current - 1].classList.add("hidden");
+      stepContents[current].classList.remove("hidden");
+    }
+  }
+
+  function prevStep(current) {
+    const steps = document.querySelectorAll(".circle");
+    const stepContents = document.querySelectorAll(".step-content");
+
+    if (current > 1) {
+      steps[current - 1].classList.remove("active");
+      steps[current - 2].classList.remove("completed");
+      steps[current - 2].classList.add("active");
+
+      stepContents[current - 1].classList.add("hidden");
+      stepContents[current - 2].classList.remove("hidden");
+    }
+  }
+  //]]>
+  </h:outputScript>
+</h:body>
+</html>

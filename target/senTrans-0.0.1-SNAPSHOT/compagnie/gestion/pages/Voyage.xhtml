@@ -1,0 +1,322 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+		
+		<h:form id="form">
+		<p:toolbar style="margin-bottom:10px;">
+			<p:toolbarGroup align="left">
+				<p:commandButton value="Ajouter" icon="pi pi-plus"
+					actionListener="#{voyageBean.prepareAjout}" update=":formDialog"
+					oncomplete="PF('dlgVoyage').show();" styleClass="ui-button-success" />
+			</p:toolbarGroup>
+
+			<p:toolbarGroup align="right">
+				<p:commandButton value="#{voyageBean.deleteButtonText}" icon="pi pi-trash"
+				    id="deleteSelectedVoyage"
+					actionListener="#{voyageBean.supprimerSelection}"
+					update=":form:table" styleClass="ui-button-danger"
+					disabled="#{!voyageBean.hasSelection()}" >
+						<p:confirm 
+						header="confirmation"
+						message="voulez vous supprimer cet voyage?"
+						>
+						</p:confirm>
+					</p:commandButton>
+			</p:toolbarGroup>
+		</p:toolbar>
+		
+			<p:dataTable id="table"
+			 paginator="true" 
+			 paginatorPosition="bottom"
+			 widgetVar="dtVoyage"
+			 rows="10"
+			 value="#{voyageBean.listDesVoyages}"
+			 var="voyage"
+			 selectionRowMode="add"
+			 selectionMode="multiple" scrollable="true"
+			 selection="#{voyageBean.selection}"
+			 rowKey="#{voyage.id}"
+			 >
+			 
+			 <f:facet name="header">
+					<div class="Moyen-table-header">
+						<span style="font-weight: bold;">Voyage</span> <span
+							class="filter-container ui-input-icon-left"> <i
+							class="pi pi-search"></i> <p:inputText id="globalFilter"
+								onkeyup="PrimeFaces.debounce(() => PF('dtVoyage').filter())"
+								placeholder="Search" />
+						</span>
+					</div>
+				</f:facet>
+				
+				<p:ajax event="rowSelect" update=":form:deleteSelectedVoyage" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedVoyage" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedVoyage" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedVoyage" />
+				<p:ajax event="toggleSelect"
+					update=":form:deleteSelectedVoyage" />
+
+				<p:column selectionMode="multiple" />
+				
+				<p:column headerText="ID" filterBy="#{voyage.id}"
+					sortBy="#{voyage.id}">
+                #{voyage.id}
+            </p:column>
+				<p:column headerText="Date Depart" filterBy="#{voyage.dateDepart}"
+					sortBy="#{voyage.numero}">
+                #{voyage.dateDepart}
+            </p:column>
+				<p:column headerText="Heur Depart" filterBy="#{voyage.heurDepart}"
+					sortBy="#{voyage.numero}">
+                #{voyage.heurDepart}
+            </p:column>
+				<p:column headerText="Nombre Passager" filterBy="#{voyage.nbredepassager}"
+					sortBy="#{voyage.numero}">
+                #{voyage.nbredepassager}
+            </p:column>
+				<p:column headerText="Prix du voyage" filterBy="#{voyage.prix}"
+					sortBy="#{voyage.numero}">
+                #{voyage.prix}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{voyageBean.prepareEdit(voyage)}"
+						update=":formDialog" styleClass="ui-button-warning me-2"
+						oncomplete="PF('dlgVoyage').show();" />
+					<p:commandButton icon="pi pi-info" title="Détails"
+						actionListener="#{voyageBean.detail(voyage)}"
+						styleClass="ui-button-info me-2" 
+						oncomplete="PF('detailDlgWV').show()"
+						update=":detailDlg"
+						/>
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{voyageBean.delete(voyage)}" update=":form:table"
+						styleClass="ui-button-danger me-2" >
+						<p:confirm 
+						header="confirmation"
+						message="voulez vous supprimer cet voyage?"
+						>
+						</p:confirm>
+						</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+
+		<!-- Dialog d'ajout -->
+	<p:dialog header="Créer un voyage" widgetVar="dlgVoyage"
+          modal="true" resizable="false" closable="true"
+          style="max-height: 80vh; overflow-y: auto;"> <!-- ✅ scroll activé -->
+
+    <div class="container">
+        <h:form id="formDialog">
+
+            <div>
+                <!-- ✅ Dates et heures -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <h:outputLabel value="Date de départ" styleClass="form-label" />
+                        <p:datePicker id="dateDepart"
+                                      required="true"
+                                      value="#{voyageBean.currentVoyage.dateDepart}"
+                                      pattern="dd/MM/yyyy" showIcon="true"
+                                      styleClass="form-control d-block" />
+                    </div>
+                    <div class="form-group col">
+                        <h:outputLabel value="Heure de départ" styleClass="form-label" />
+                        <p:datePicker id="heurDepart"
+                                      required="true"
+                                      value="#{voyageBean.currentVoyage.heurDepart}"
+                                      pattern="HH:mm" timeOnly="true" showIcon="true"
+                                      styleClass="form-control d-block" />
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <h:outputLabel value="Date d'arrivée" styleClass="form-label" />
+                        <p:datePicker id="dateArrivee"
+                                      required="true"
+                                      value="#{voyageBean.currentVoyage.dateArrivee}"
+                                      pattern="dd/MM/yyyy" showIcon="true"
+                                      styleClass="form-control d-block" />
+                    </div>
+                    <div class="form-group col">
+                        <h:outputLabel value="Heure d'arrivée" styleClass="form-label" />
+                        <p:datePicker id="heurArrivee"
+                                      required="true"
+                                      value="#{voyageBean.currentVoyage.heurArrivee}"
+                                      pattern="HH:mm" timeOnly="true" showIcon="true"
+                                      styleClass="form-control d-block" />
+                    </div>
+                </div>
+
+                <!-- ✅ Poids max et prix -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <h:outputLabel value="Poids max (kg)" styleClass="form-label" />
+                        <p:inputNumber id="poidMax"
+                                       required="true"
+                                       value="#{voyageBean.currentVoyage.poidmaxbagage}"
+                                       styleClass="form-control d-block" />
+                    </div>
+                    <div class="form-group col">
+                        <h:outputLabel value="Prix du ticket" styleClass="form-label" />
+                        <p:inputNumber id="prixTicket"
+                                       required="true"
+                                       value="#{voyageBean.currentVoyage.prix}"
+                                       styleClass="form-control d-block" />
+                    </div>
+                </div>
+
+                <!-- ✅ Sélection des agents (3 groupes) -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <label class="form-label">Chauffeurs</label>
+                        <p:selectManyMenu id="chauffeurs" filter="true"
+                                          filterMatchMode="contains"
+                                          scrollHeight="100"
+                                          required="true"
+                                          styleClass="d-block"
+                                          value="#{voyageBean.listDesChauffeursIds}">
+                            <f:selectItem itemLabel="Choisir les chauffeurs" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.listDesChauffeurs}"
+                                           var="c" itemValue="#{c.id}" itemLabel="#{c.toString()}" />
+                        </p:selectManyMenu>
+                    </div>
+
+                    <div class="form-group col">
+                        <label class="form-label">Contrôleurs</label>
+                        <p:selectManyMenu id="controlleurs" filter="true"
+                                          filterMatchMode="contains"
+                                          scrollHeight="100"
+                                          required="true"
+                                          styleClass="d-block"
+                                          value="#{voyageBean.listDesControlleursIds}">
+                            <f:selectItem itemLabel="Choisir les contrôleurs" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.listDesControlleurs}"
+                                           var="ctrl" itemValue="#{ctrl.id}" itemLabel="#{ctrl.toString()}" />
+                        </p:selectManyMenu>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <label class="form-label">Apprentis</label>
+                        <p:selectManyMenu id="apprentis" filter="true"
+                                          filterMatchMode="contains"
+                                          scrollHeight="100"
+                                          required="true"
+                                          styleClass="d-block"
+                                          value="#{voyageBean.listDesApprentisIds}">
+                            <f:selectItem itemLabel="Choisir les apprentis" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.listDesApprentis}"
+                                           var="appr" itemValue="#{appr.id}" itemLabel="#{appr.toString()}" />
+                        </p:selectManyMenu>
+                    </div>
+                </div>
+
+                <!-- ✅ Moyens de transport -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <label class="form-label">Moyens de transport</label>
+                        <p:selectManyMenu id="moyensDeTransport" filter="true"
+                                          filterMatchMode="contains"
+                                          scrollHeight="100"
+                                          required="true"
+                                          styleClass="d-block"
+                                          value="#{voyageBean.listeDesMoyensIds}">
+                            <f:selectItem itemLabel="Choisir les moyens" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.listDesMoyens}"
+                                           var="m" itemValue="#{m.id}" itemLabel="#{m.toString()}" />
+                        </p:selectManyMenu>
+                    </div>
+                </div>
+
+                <!-- ✅ Itinéraire -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <label class="form-label">Itinéraire</label>
+                        <p:selectOneMenu id="itineraire" filter="true"
+                                         required="true"
+                                         filterMatchMode="startsWith"
+                                         styleClass="form-control d-block"
+                                         value="#{voyageBean.currentVoyage.itineraire.id}">
+                            <f:selectItem itemLabel="Choisir une itinéraire" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.listDesItineraires}"
+                                           var="it" itemValue="#{it.id}" itemLabel="#{it.toString()}" />
+                        </p:selectOneMenu>
+                    </div>
+                </div>
+
+                <!-- ✅ Status + estPlaine -->
+                <div class="row mb-1">
+                    <div class="form-group col">
+                        <label class="form-label">Est pleine</label>
+                        <p:selectBooleanCheckbox value="#{voyageBean.currentVoyage.estPlaine}" required="true" />
+                    </div>
+                    <div class="form-group col">
+                        <label class="form-label">Status</label>
+                        <p:selectOneMenu required="true"
+                                         value="#{voyageBean.currentVoyage.status}">
+                            <f:selectItem itemLabel="-- Choisir le status --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{voyageBean.allStatus}" var="s" itemLabel="#{s}" itemValue="#{s}" />
+                        </p:selectOneMenu>
+                    </div>
+                </div>
+
+                <p:separator/>
+
+                <!-- ✅ Boutons -->
+                <p:commandButton value="Enregistrer" icon="pi pi-check"
+                                 actionListener="#{voyageBean.ajouter}" update=":form:table"
+                                 oncomplete="if (!args.validationFailed) PF('dlgVoyage').hide();"
+                                 styleClass="ui-button-success me-2" />
+                <p:commandButton value="Annuler" icon="pi pi-times"
+                                 onclick="PF('dlgVoyage').hide(); return false;" />
+            </div>
+
+        </h:form>
+    </div>
+</p:dialog>
+
+<p:dialog
+header="voyage N° #{voyageBean.currentVoyage.id}"
+widgetVar="detailDlgWV"
+id="detailDlg"
+modal="true"
+resizeble="false"
+styleClass="w-50"
+>
+<p><em>the detail goes here...</em></p>
+<h:outputText value="Date de depart:  #{voyageBean.currentVoyage.dateDepart}" styleClass="d-block"/>
+<h:outputText value="Heur de depart:  #{voyageBean.currentVoyage.heurDepart}" styleClass="d-block"/>
+<h:outputText value="Nombre de Passager: #{voyageBean.currentVoyage.nbredepassager}" styleClass="d-block"/>
+<h:outputText value="Date d'arrivee: #{voyageBean.currentVoyage.dateArrivee}" styleClass="d-block"/>
+<h:outputText value="Heur d'arrivee: #{voyageBean.currentVoyage.heurArrivee}" styleClass="d-block"/>
+<h:outputText value="Poid maximum de bagage: #{voyageBean.currentVoyage.poidmaxbagage}" styleClass="d-block"/>
+<h:outputText value="Est Plaine: #{voyageBean.currentVoyage.estPlaine}" styleClass="d-block"/>
+<h:outputText value="Status: #{voyageBean.currentVoyage.status}" styleClass="d-block"/>
+<h:outputText value="Heur d'arrivee: #{voyageBean.currentVoyage.heurArrivee}" styleClass="d-block"/>
+<h:outputText value="Prix de ticket: #{voyageBean.currentVoyage.prix}" styleClass="d-block"/>
+<h:outputText value="Itineraire: #{voyageBean.currentVoyage.itineraire.toString()}"/>
+
+
+
+</p:dialog>
+	</ui:define>
+</ui:composition>

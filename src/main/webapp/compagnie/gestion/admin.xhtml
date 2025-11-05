@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+
+<title>Transport Company</title>
+<h:outputStylesheet library="css" name="bootstrap.min.css"/>
+<h:outputStylesheet library="css" name="custom.css"/>
+<h:outputStylesheet library="css" name="login.css"/>
+    
+</h:head>
+
+<h:body>
+    <div class="d-flex">
+        
+        <!-- Sidebar -->
+        <div class="bg-light p-3" style="width:250px; min-height:100vh;">
+            <h:form>
+                <p:menu styleClass="w-100">
+                    <p:submenu label="Main">
+                        <p:menuitem value="Home" outcome="/compagnie/gestion/pages/home.xhtml" icon="pi pi-home"
+                        styleClass="#{facesContext.viewRoot.viewId eq '/compagnie/gestion/pages/home.xhtml' ? 'active-menu' : ''}"
+                        
+                        />
+                        <p:menuitem value="Users" outcome="/compagnie/gestion/pages/users.xhtml" icon="pi pi-users"/>
+                        <p:menuitem value="Organisations" outcome="/compagnie/gestion/pages/orgs.xhtml" icon="pi pi-building"
+                        styleClass="#{facesContext.viewRoot.viewId eq '/compagnie/gestion/pages/users.xhtml' ? 'active-menu' : ''}"
+                        
+                        />
+                    </p:submenu>
+
+                    <p:submenu label="Configure">
+                        <p:menuitem value="User &amp; Auth" outcome="/compagnie/gestion/pages/auth.xhtml" icon="pi pi-lock"
+                         styleClass="#{facesContext.viewRoot.viewId eq '/compagnie/gestion/pages/auth.xhtml' ? 'active-menu' : ''}"
+                   
+                        />
+                        <p:menuitem value="Sessions" outcome="/compagnie/gestion/pages/sessions.xhtml" icon="pi pi-clock"/>
+                        <p:menuitem value="Organisation Settings" outcome="/compagnie/gestion/pages/settings.xhtml" icon="pi pi-cog"/>
+                    </p:submenu>
+
+                    <p:submenu label="Developers">
+                        <p:menuitem value="API Keys" outcome="/compagnie/gestion/pages/apikeys.xhtml" icon="pi pi-key"/>
+                        <p:menuitem value="Paths" outcome="/compagnie/gestion/pages/paths.xhtml" icon="pi pi-sitemap"/>
+                        <p:menuitem value="Domains" outcome="/compagnie/gestion/pages/domains.xhtml" icon="pi pi-globe"/>
+                    </p:submenu>
+
+                    <p:submenu label="Application">
+                        <p:menuitem value="Plan &amp; Billing" outcome="/compagnie/gestion/pages/billings.xhtml" icon="pi pi-wallet"/>
+                        <p:menuitem value="Settings" outcome="/compagnie/gestion/pages/appsettings.xhtml" icon="pi pi-cog"/>
+                    </p:submenu>
+                </p:menu>
+            </h:form>
+        </div>
+        <!-- Main content -->
+        <div class="flex-grow-1 p-4">
+            <ui:insert name="content">Default Content</ui:insert>
+        </div>
+    </div>
+</h:body>
+</html>

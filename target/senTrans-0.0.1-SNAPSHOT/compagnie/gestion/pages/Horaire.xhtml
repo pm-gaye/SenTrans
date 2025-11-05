@@ -1,0 +1,209 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+		<h:form id="form">
+		
+		
+		<p:toolbar style="margin-bottom:10px;">
+			<p:toolbarGroup align="left">
+				<p:commandButton value="Ajouter" icon="pi pi-plus"
+					actionListener="#{horaireBean.prepareAjout}" update=":formDialog"
+					oncomplete="PF('dlgHoraire').show();"
+					styleClass="ui-button-success" />
+			</p:toolbarGroup>
+
+			<p:toolbarGroup align="right">
+				<p:commandButton value="#{horaireBean.deleteButtonText}" icon="pi pi-trash"
+				id="deleteSelectedHoraire"
+					actionListener="#{horaireBean.supprimerSelection}"
+					update=":form:table" styleClass="ui-button-danger"
+					disabled="#{!horaireBean.hasSelection()}">
+
+					<p:confirm header="supprimer horaire"
+						message="voulez-vous vraiment supprimer cette haraire"
+						icon="pi pi-exclamation-triangle" />
+				</p:commandButton>
+			</p:toolbarGroup>
+		</p:toolbar>
+		
+			<p:dataTable id="table" paginator="true" rows="10"
+				value="#{horaireBean.listDesHoraires}" var="horaire"
+				widgetVar="dtHoraire"
+				selectionRowMode="add" selectionMode="multiple"
+				scrollable="true" selection="#{horaireBean.selection}"
+				rowKey="#{horaire.id}"
+				>
+				
+				<f:facet name="header">
+					<div class="Moyen-table-header">
+						<span style="font-weight: bold;">Horaire</span> <span
+							class="filter-container ui-input-icon-left"> <i
+							class="pi pi-search"></i> <p:inputText id="globalFilter"
+								onkeyup="PrimeFaces.debounce(() => PF('dtHoraire').filter())"
+								placeholder="Search" />
+						</span>
+					</div>
+				</f:facet>
+				<p:ajax event="rowSelect" update=":form:deleteSelectedHoraire" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedHoraire" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedHoraire" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedHoraire" />
+				<p:ajax event="toggleSelect" update=":form:deleteSelectedHoraire" />
+
+                <p:column selectionMode="multiple" />
+                
+				<p:column headerText="id" filterBy="#{horaire.id}"
+					sortBy="#{horaire.id}">
+                #{horaire.id}
+            </p:column>
+				<p:column headerText="Jour" filterBy="#{horaire.jour}"
+					sortBy="#{horaire.jour}">
+                #{horaire.jour}
+            </p:column>
+				<p:column headerText="Ville depart" filterBy="#{horaire.villeDep.nom}"
+					sortBy="#{horaire.villeDep.nom}">
+                #{horaire.villeDep.nom}
+            </p:column>
+				<p:column headerText="Ville Arrivee" filterBy="#{horaire.villeArr.nom}"
+					sortBy="#{horaire.villeArr.nom}">
+                #{horaire.villeArr.nom}
+            </p:column>
+				<p:column headerText="Heur Depart" filterBy="#{horaire.heurdep}"
+					sortBy="#{horaire.heurdep}">
+                #{horaire.heurdep}
+            </p:column>
+				<p:column headerText="Prix ticket" filterBy="#{horaire.prix}"
+					sortBy="#{horaire.prix}">
+                #{horaire.prix}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{horaireBean.prepareEdit(horaire)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="PF('dlgHoraire').show();" />
+	
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{horaireBean.delete(horaire)}"
+						update=":form:table" styleClass="ui-button-danger me-1">
+						<p:confirm header="supprimer horaire"
+							message="voulez-vous vraiment supprimer cette haraire"
+							icon="pi pi-exclamation-triangle" />
+					</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+
+
+		<p:dialog header="Ajouter une Horaire" widgetVar="dlgHoraire"
+			modal="true" resizable="false" closable="true">
+			<h:form id="formDialog">
+
+				<div class="container">
+
+					<div class="row mb-1">
+
+						<div class="form-group col">
+							<h:outputLabel value="Jour" styleClass="form-label" />
+							<p:selectOneMenu id="jour"
+								
+								value="#{horaireBean.currentHoraire.jour}"
+								required="true"
+								styleClass="form-select form-control d-block">
+								<f:selectItem itemLabel="Choisir le  jour" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItem itemLabel="Lundi" itemValue="lundi" />
+								<f:selectItem itemLabel="Mardi" itemValue="mardi" />
+								<f:selectItem itemLabel="Mercredi" itemValue="mercredi" />
+								<f:selectItem itemLabel="Jeudi" itemValue="jeudi" />
+								<f:selectItem itemLabel="Vendredi" itemValue="vendredi" />
+								<f:selectItem itemLabel="Samedi" itemValue="samedi" />
+								<f:selectItem itemLabel="Dimanche" itemValue="dimanche" />
+							</p:selectOneMenu>
+						</div>
+
+					</div>
+
+					<div class="row mb-1">
+
+						<div class="form-group col">
+							<h:outputLabel value="Ville d'arrivee*" styleClass="form-label" />
+							<p:selectOneMenu
+								value="#{horaireBean.currentHoraire.villeArr.id}" filter="true"
+								required="true"
+								filterMatchMode="startsWith" styleClass="form-control d-block">
+								<f:selectItem itemLabel="choisi ville d'arrivee" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{itineraireBean.villes}" var="v"
+									itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							</p:selectOneMenu>
+						</div>
+
+						<div class="form-group col">
+							<h:outputLabel value="Ville de Depart*" styleClass="form-label" />
+							<p:selectOneMenu
+								value="#{horaireBean.currentHoraire.villeDep.id}" filter="true"
+								required="true"
+								filterMatchMode="startsWith" styleClass="form-control d-block">
+								<f:selectItem itemLabel="choisi ville de depart" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{horaireBean.villes}" var="v"
+									itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							</p:selectOneMenu>
+						</div>
+
+					</div>
+
+
+					<div class="row mb-1">
+
+						<div class="form-group col">
+							<h:outputLabel for="HeurDeDepart" value="Heur de depart*:"
+								styleClass="form-label" />
+							,
+
+							<p:datePicker id="HeurDeDepart" timeOnly="true"
+							
+								value="#{horaireBean.currentHoraire.heurdep}" required="true"
+								styleClass="form-control d-block" />
+						</div>
+
+						<div class="form-group col">
+							<h:outputLabel for="prix" value="Prix*:" styleClass="form-label" />
+							<p:inputNumber id="prix"
+								value="#{horaireBean.currentHoraire.prix}" required="true"
+								styleClass="form-control d-block" />
+						</div>
+					</div>
+
+				</div>
+				<p:separator />
+
+				<p:commandButton value="Enregistrer" icon="pi pi-check"
+					actionListener="#{horaireBean.ajouter}" update=":form:table"
+					oncomplete="if (!args.validationFailed) PF('dlgHoraire').hide();"
+					styleClass="ui-button-success me-2" />
+
+				<p:commandButton value="Annuler" icon="pi pi-times"
+					onclick="PF('dlgHoraire').hide(); return false;" />
+			</h:form>
+		</p:dialog>
+
+
+	</ui:define>
+</ui:composition>

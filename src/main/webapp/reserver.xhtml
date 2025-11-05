@@ -1,0 +1,70 @@
+<ui:composition template="/home.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+		<!-- Liste des compagnies aériennes -->
+		<section class="container my-5  w-100" >
+		
+	
+    <div class="container-fluid hero-section">
+        <div class="row align-items-center">
+        
+            <div class="col-12 col-md-5 text-content">
+                <h2 >BIENVENUE CHEZ BUSES ET PLUS</h2>
+                
+                <p class="lead mt-3">
+                    Nous sommes fiers de vous présenter notre nouveau site web avec notre nouvelle ligne de bus, autocars et plus encore. Veuillez prendre un moment pour regarder toutes les belles choses que nous avons à offrir!
+                </p>
+                
+                <p:commandButton value="VOIR TOUT" 
+                                 styleClass="btn btn-warning mt-4 bouton-jaune-moutarde" 
+                                 action="..." />
+            </div>
+
+            <div class="col-12 col-md-7 image-content">
+                 <h:graphicImage
+					value="#{resource['images/bus_bg.png']}"
+                                library="default" 
+                                alt="Photo d'un autocar moderne" 
+                                styleClass="img-fluid bus-image-float" />
+                </div>
+            
+        </div>
+    </div>
+    
+		</section>
+
+			<h:form>
+
+				<div class="row justify-content-center mx-auto g-4 my-5" style="width:75%;">
+					<ui:repeat value="#{clientReservationBean.listDesCompagnies}"
+						var="compagnie">
+						<div class="col-md-4">
+							<p:commandLink
+								action="#{clientReservationBean.viewCompagnie(compagnie)}"
+								style="text-decoration:none;">
+								<div class="card shadow text-center">
+									<h:graphicImage value="/image/#{compagnie.img}"
+										styleClass="card-img-top p-3"
+										style="height:120px; object-fit:contain;" alt="Air France" />
+									<div class="card-body">
+										<h5 class="card-title">#{compagnie.nom}</h5>
+										<p class="card-text">Voyagez confortablement vers l’Europe
+											et le monde.</p>
+									</div>
+								</div>
+							</p:commandLink>
+						</div>
+
+					</ui:repeat>
+				</div>
+			</h:form>
+
+		
+	</ui:define>
+</ui:composition>

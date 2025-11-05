@@ -1,0 +1,167 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+		<h:form id="form">
+		<p:toolbar style="margin-bottom:10px;">
+			<p:toolbarGroup align="left">
+				<p:commandButton value="Ajouter Valise" icon="pi pi-plus"
+				    actionListener="#{reservationBean.prepareAjout}"
+					oncomplete="PF('dlg').show();" process="@this" update=":formDialog" />
+			</p:toolbarGroup>
+
+			<p:toolbarGroup align="right">
+				<p:commandButton value="#{reservationBean.deleteButtonText}" icon="pi pi-trash"
+					id="deleteSelectedReservation"
+					actionListener="#{reservationBean.supprimerSelection}"
+					styleClass="ui-button-danger"
+					disabled="#{!reservationBean.hasSelection()}">
+					<p:confirm header="Confirmation"
+						message="Delete the selected products?"
+						icon="pi pi-exclamation-triangle" />
+				</p:commandButton>
+			</p:toolbarGroup>
+		</p:toolbar>
+			<p:dataTable id="table" 
+			    paginator="true" rows="5"
+			     paginatorPosition="bottom"
+				value="#{reservationBean.listDesTickets}" 
+				var="ticket"
+				widgetVar="dtReservation" 
+				selectionRowMode="add"
+				selectionMode="multiple" scrollable="true"
+				selection="#{reservationBean.selection}"
+				rowKey="#{ticket.numero}">
+
+				<f:facet name="header">
+					<div class="Moyen-table-header">
+						<span style="font-weight: bold;">Reservation</span> <span
+							class="filter-container ui-input-icon-left"> <i
+							class="pi pi-search"></i> <p:inputText id="globalFilter"
+								onkeyup="PrimeFaces.debounce(() => PF('dtReservation').filter())"
+								placeholder="Search" />
+						</span>
+					</div>
+				</f:facet>
+
+				<p:ajax event="rowSelect" update=":form:deleteSelectedReservation" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedReservation" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedReservation" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedReservation" />
+				<p:ajax event="toggleSelect"
+					update=":form:deleteSelectedReservation" />
+
+				<p:column selectionMode="multiple" />
+
+				<p:column headerText="Numero" filterBy="#{ticket.numero}"
+					sortBy="#{ticket.numero}">
+                    #{ticket.numero}
+                </p:column>
+				<p:column headerText="client" filterBy="#{ticket.voyageur.nom}"
+					sortBy="#{ticket.voyageur.nom}">
+                    #{ticket.voyageur.prenom} #{ticket.voyageur.nom}
+                </p:column>
+				<p:column headerText="Id Voyage" filterBy="#{ticket.voyageur.id}"
+					sortBy="#{ticket.voyageur.id}">
+                    #{ticket.voyage.id}
+                </p:column>
+
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-print" styleClass="me-2"
+                         actionListener="#{reservationBean.preparePrint(ticket)}"
+                         ajax="false"
+                         onclick="PrimeFaces.monitorDownload(start, stop)">
+            <p:fileDownload value="#{reservationBean.ticketFile}" />
+        </p:commandButton>
+					<p:commandButton icon="pi pi-info" title="Détails"
+						actionListener="#{reservationBean.detail(ticket)}"
+						styleClass="ui-button-info pe-2" />
+				</p:column>
+			</p:dataTable>
+
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+
+		</h:form>
+
+		<!-- Dialog Ajout -->
+		<p:dialog id="dialog" header="Nouvelle Valise" widgetVar="dlg"
+			modal="true" resizable="false">
+			<h:form id="formDialog">
+				<h:panelGrid columns="2" cellpadding="5">
+				
+					<h:outputLabel value="Voyage:" for="voyage" />
+					<p:selectOneMenu id="voyages" required="true"
+						value="#{reservationBean.selectedVoyagesId}">
+						<f:selectItem itemLabel="choisir voyage" itemValue="" />
+						<f:selectItems value="#{reservationBean.compagnie.voyages}" var="v"
+							itemLabel="#{v.dateDepart} - #{v.itineraire.villeDep.nom} - #{v.itineraire.villeArr.nom}" itemValue="#{v.id}" />
+								<p:ajax listener="#{reservationBean.findCorrespondingTickets}"
+								update="correspondingTickets" />
+								
+					</p:selectOneMenu>
+					
+					<h:outputLabel value="Voyageur :" for="voyageur" />
+					<p:selectOneMenu  required="true" id="correspondingTickets"
+						value="#{reservationBean.selectedTicketId}">
+						<f:selectItem itemLabel="-- Choisir --" itemValue="" />
+						<f:selectItems value="#{reservationBean.listDesTickets}" var="t"
+							itemLabel="#{t.voyageur.prenom}" itemValue="#{t.id}" />
+					</p:selectOneMenu>
+
+					<h:outputLabel value="Poids (kg):" for="poids" />
+					<p:inputNumber minValue="0" id="poids" value="#{reservationBean.bagage.poid}" required="true" />
+
+					<h:outputLabel value="Description:" for="description" />
+					<p:inputTextarea id="description" required="true"
+						value="#{reservationBean.bagage.description}" />
+						
+					<h:outputLabel value="Type de bagage:" for="typeDeBagage" />
+					<p:selectOneMenu id="typeDeBagage" required="true"
+						value="#{reservationBean.bagage.type}">
+						<f:selectItem itemLabel="-- Choisir --" itemValue="" />
+						<f:selectItem
+							itemLabel="en soute" itemValue="enSoute" />
+					   <f:selectItem
+							itemLabel="en main" itemValue="enMain" />
+					</p:selectOneMenu>
+				</h:panelGrid>
+
+				<p:commandButton value="Enregistrer"
+					actionListener="#{reservationBean.enregistrer()}"
+					update=":qrdialogForm:qrcodePanel"
+					oncomplete="PF('qrdlg').show(); PF('dlg').hide();"
+					style="margin-top:10px" />
+			</h:form>
+		</p:dialog>
+
+		<!-- Dialog QR -->
+		<p:dialog id="qrdialog" header="QR Code" widgetVar="qrdlg"
+			modal="true" resizable="false">
+			<h:form id="qrdialogForm">
+				<h:panelGroup id="qrcodePanel">
+					<div id="printArea">
+						<p:graphicImage value="#{reservationBean.qrCode}" cache="false"
+							style="display:block; margin: 0 auto; width:250px; height:250px;" />
+					</div>
+				</h:panelGroup>
+
+				<p:commandButton value="Imprimer" type="button"
+					onclick="window.open('qrcodePrint.xhtml', '_blank');" />
+			</h:form>
+		</p:dialog>
+
+
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,167 @@
+<ui:composition template="/home.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+		<h:outputStylesheet library="css" name="travelCard.css" />
+
+		<!-- Liste des compagnies aériennes -->
+		<section class="container my-5">
+
+		
+
+		<div class="container my-4">
+  <div class="row g-4 justify-content-center" style="width: 90%; margin: auto;">
+
+    <ui:repeat value="#{compagnieDetailBean.organizedTravels}" var="travel">
+
+      <!-- Chaque carte -->
+      <div class="col-12 col-md-6 col-lg-4 d-flex">
+        <div class="card travel-card flex-fill d-flex flex-column text-center">
+
+          <!-- IMAGE -->
+          <div class="travel-header p-3">
+            <h:graphicImage value="#{resource['images/travel_card_img.png']}"
+                            library="default"
+                            alt="Photo d'un autocar moderne"
+                            styleClass="img-fluid  mx-auto"
+                            style="width:100%; height:120px; object-fit:cover;" />
+          </div>
+
+          <!-- CONTENU -->
+          <div class="card-body travel-body flex-grow-1">
+            <h6 class="fw-bold text-primary">
+              #{travel.itineraire.villeDep.nom} &gt;&gt; #{travel.itineraire.villeArr.nom}
+            </h6>
+            <p class="text-muted small mt-2 mb-3">
+              <i class="bi bi-calendar-event"></i>
+              #{travel.dateDepart} | #{travel.heurDepart}
+            </p>
+            <div class="price-box bg-light py-2 px-3 rounded">
+              Prix : <span class="fw-bold text-success">#{travel.prix} F</span>
+            </div>
+          </div>
+
+          <!-- FOOTER / BOUTONS -->
+          <div class="card-footer bg-transparent border-0 mt-auto pb-3">
+            <div class="d-flex justify-content-center gap-2">
+              <p:commandButton class="btn btn-primary btn-sm px-3" 
+              actionListener="#{doReservationBean.prepareValidation(travel)}"
+              value="Réserver"
+              oncomplete="PF('makeReservationDlgWV').show();"
+              update=":makeReservationDlg"/>
+              <p:commandButton class="btn btn-whatsapp btn-sm px-3 ui-button-raised ui-button-success"  value="Details" icon="pi pi-info"/>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </ui:repeat>
+
+  </div>
+</div>
+
+
+
+			<h2 class="text-center mb-4">Voici tout nos horaire</h2>
+
+			<div class="row justify-content-center g-4 mx-auto"
+				style="width: 65%;">
+				<ui:repeat value="#{compagnieDetailBean.selectedCompagnie.horaires}"
+					var="horaire">
+					<div class="col-md-4">
+						<div class="card">
+							<div class="card-header text-center">#{horaire.toString().toUpperCase()}</div>
+							<div class="card-body">
+								<figure class="text-center">
+									<blockquote class="blockquote">
+										<p>
+											Jour: <em>#{horaire.jour}</em>
+										</p>
+										<p>
+											Heur: <em>#{horaire.heurdep}</em>
+										</p>
+										<p>
+											Prix: <em>#{horaire.prix}</em>
+										</p>
+									</blockquote>
+								</figure>
+							</div>
+						</div>
+
+					</div>
+
+				</ui:repeat>
+			</div>
+
+			<!-- dialog pour le formulaire de reservation -->
+            <p:dialog
+            id="makeReservationDlg"
+            widgetVar="makeReservationDlgWV"
+            style="border-radius:15px;" resizable="false" closable="true"
+			styleClass="w-50" header="Reservation"
+            >
+            <h:form id="ticketFormDialog">
+            	<div class="container">
+            	<div class="form-group y-2">
+            		<h:outputLabel value="Départ" styleClass="form-label"/>
+            		<h:inputText value="#{doReservationBean.currentVoyage.itineraire.villeDep.nom}" 
+            		disabled="true"
+            		styleClass="form-control d-block"/>
+            	</div>
+            	<div class="form-group y-2">
+            		<h:outputLabel value="Destination" 
+            		styleClass="form-label"
+            		disable="true"/>
+            		<h:inputText value="#{doReservationBean.currentVoyage.itineraire.villeArr.nom}" 
+            		disabled="true"
+            		styleClass="d-block form-control"/>
+            	</div>
+            	<div class="form-group y-2">
+            		<h:outputLabel value="Date Départ" styleClass="form-label"/>
+            		<p:datePicker id="dateVoyage" value="#{doReservationBean.currentVoyage.dateDepart}"
+            		disabled="true"
+            		styleClass="d-block form-control"/>
+            	</div>
+            	<div class="form-group y-2">
+            		<label class="form-label">Accompagnants</label>
+            		 <p:selectManyMenu value="#{doReservationBean.selectedAccompagantsIds}">
+        			<f:selectItems value="#{doReservationBean.accompagnants}" var="accompagnant"
+                       itemLabel="#{accompagnant.nomComplet}" itemValue="#{accompagnant.id}" />
+                       <p:ajax
+							listener="#{doReservationBean.calculPrixTotal()}"
+							update="prixTotalField" />
+   					 </p:selectManyMenu>
+            	</div>
+            	<div class="form-group y-2">
+            		<label class="form-label">Prix total:</label>
+            		<h:inputText value="#{doReservationBean.prixTotal} Fcfa"
+            		 disabled="true"
+            		 id="prixTotalField"
+            		 styleClass="form-control d-block"/>
+
+            	</div>
+            		<p:separator />
+
+					<p:commandButton action="#{doReservationBean.validerReservation()}"
+						value="valider"
+						styleClass="me-2"
+						oncomplete="if (!args.validationFailed) PF('makeReservationDlgWV').hide();"
+						process="@form"  />
+						
+					<p:commandButton value="Annuler" icon="pi pi-times"
+						onclick="PF('makeReservationDlgWV').hide(); return false;"
+						styleClass=" ui-button-danger me-2" />
+            		
+            	</div>
+            </h:form>
+            </p:dialog>
+		</section>
+
+	</ui:define>
+</ui:composition>

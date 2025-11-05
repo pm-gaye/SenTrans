@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+	<title>Navbar Bootstrap</title>
+	<h:outputStylesheet library="css" name="bootstrap.min.css" />
+	<h:outputStylesheet library="css" name="custom.css" />
+	<h:outputStylesheet library="css" name="login.css" />
+		<h:outputStylesheet library="css" name="voyageDetails.css" />
+	
+	<!-- Bootstrap CSS -->
+
+	<style>
+body {
+	font-family: 'Poppins', sans-serif;
+	color: #1e293b;
+}
+
+.section-title {
+	color: #ff3d00;
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+
+.section-heading {
+	font-weight: 700;
+	font-size: 32px;
+	margin-bottom: 40px;
+}
+
+.bg-dark-section {
+	background: #0f172a;
+	color: #fff;
+}
+/* What We Do */
+.service-card {
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+	transition: all .3s ease;
+	padding: 25px;
+}
+
+.service-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+	border-radius: 8px;
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+	margin-bottom: 15px;
+}
+
+.section-title {
+	text-transform: uppercase;
+	color: #ff3d00;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.section-heading {
+	font-weight: 700;
+	font-size: 32px;
+	margin-bottom: 20px;
+}
+
+.service-section {
+	padding: 80px;
+}
+/* ---- Cartes ---- */
+.service-card {
+	border-left: 5px solid #ff3d00;
+	position: relative;
+	border-radius: 8px;
+	overflow: hidden;
+	color: #fff;
+	display: flex;
+	flex-direction: column;
+	justify-content: end;
+	padding: 25px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	transition: all 0.3s ease;
+	z-index: 1;
+}
+
+.service-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.65);
+	transition: all 0.3s ease;
+	z-index: 0;
+}
+
+.service-card:hover::before {
+	background: rgba(235, 235, 235, 0.498);
+}
+
+.service-card h5, .service-card p, .service-card a {
+	position: relative;
+	z-index: 2;
+}
+
+.service-card h5 {
+	font-weight: 600;
+}
+
+.service-card a {
+	color: #fff;
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.service-stats {
+	background: #ff3d00;
+	color: #fff;
+	border-radius: 8px;
+	padding: 25px;
+}
+
+.service-stats h4 {
+	font-weight: 700;
+}
+
+.service-stats p {
+	font-size: 14px;
+	margin-bottom: 15px;
+}
+
+/* Process */
+.process-step {
+	text-align: center;
+	padding: 20px;
+}
+
+.process-step .number {
+	background: #ff3d00;
+	color: #fff;
+	border-radius: 50%;
+	display: inline-block;
+	width: 42px;
+	height: 42px;
+	line-height: 42px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+/* Footer */
+footer {
+	background: #0f172a;
+	color: #cbd5e1;
+	padding: 60px 0 20px;
+}
+
+footer a {
+	color: #cbd5e1;
+	text-decoration: none;
+}
+
+footer a:hover {
+	color: #ff3d00;
+}
+
+.nav-link {
+	margin-bottom: 4px;
+	color: black;
+	border-radius: 6px;
+	transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+	background-color: #ff3d00;
+	color: white !important;
+}
+
+.nav-link.active {
+	background-color: #ff3d00!important;
+	color: white !important;
+	font-weight: bold;
+}
+
+.intro-card {
+	background: #0f172a;
+	color: #fff;
+	border-radius: 8px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.intro-card .section-title {
+	text-transform: uppercase;
+	color: #ff3d00;
+	font-weight: 600;
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+
+.intro-card .section-heading {
+	font-weight: 700;
+	font-size: 28px;
+	margin-bottom: 12px;
+}
+
+.intro-card p {
+	color: #cbd5e1;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+
+/* Style du bouton principal */
+.profile-menu-button .ui-button {
+    width: 45px;
+    height: 35px;
+    padding-right:2px;
+    border-radius: 50%;
+    background-color: black !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+/* L’icône à l’intérieur */
+.profile-menu-button .ui-button-icon-left {
+    color: white !important;
+    font-size: 20px;
+}
+
+/* Optionnel : effet au survol */
+.profile-menu-button .ui-button:hover {
+    background-color: #333 !important;
+    transition: background-color 0.3s ease;
+}
+
+/* 1. Conteneur principal (Fond et Alignement) */
+.hero-section {
+    background-color: #f7f7f7; /* Gris clair */
+    padding: 80px 0; /* Espacement vertical */
+    min-height: 500px; 
+}
+
+/* Assure que le contenu du texte est bien aligné */
+.text-content {
+    /* Ajuster la marge pour décaler le texte si nécessaire */
+    padding-left: 5%; 
+}
+
+/* 2. Style du texte */
+.text-content h1 {
+    font-weight: bold;
+    color: #333;
+}
+
+.text-content p {
+    color: #666;
+    max-width: 450px;
+}
+
+/* 3. Style du Bouton (Bootstrap/PrimeFaces) */
+.bouton-jaune-moutarde {
+    /* Remplacement des couleurs par défaut de 'btn-warning' de Bootstrap pour obtenir la teinte spécifique */
+    background-color: #ff3d00 !important; /* Couleur moutarde */
+    border-color: #c9a44c !important;
+    color: white !important;
+    font-weight: bold;
+    padding: 10px 30px;
+}
+
+/* 4. Positionnement de l'image */
+.image-content {
+    text-align: right; /* Aligner l'image à droite de sa colonne */
+    overflow: hidden; /* Empêche les barres de défilement si l'image dépasse */
+}
+
+/* Décalage de l'image pour un effet visuel */
+.bus-image-float {
+    max-width: 100%;
+    height: auto;
+    /* Décaler l'image vers la droite pour qu'elle semble flotter hors du conteneur */
+    transform: translateX(50px); 
+    /* Ombre pour l'effet de profondeur (comme sur l'original) */
+    filter: drop-shadow(10px 10px 15px rgba(0, 0, 0, 0.2));
+}
+
+/* 5. Responsive : Ajustement sur les petits écrans */
+@media (max-width: 767px) {
+    .image-content {
+        /* L'image prend toute la largeur sur mobile et est centrée ou réinitialisée */
+        text-align: center;
+        margin-top: 30px;
+    }
+    .bus-image-float {
+        /* Supprimer le décalage sur mobile */
+        transform: translateX(0); 
+    }
+}
+
+</style>
+</h:head>
+<body>
+
+	<nav class="navbar navbar-expand-lg bg-light border-bottom">
+		<div class="container">
+			<!-- Logo -->
+			<a class="navbar-brand d-flex align-items-center" href="#"
+				style="padding: 0px;"> <h:graphicImage
+					value="#{resource['images/logo.png']}" alt="Logo" width="100"
+					style="object-fit:cover;" class="me-2" />
+			</a>
+
+			<!-- Bouton hamburger (mobile) -->
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+				aria-controls="mainNavbar" aria-expanded="false" aria-label="Menu">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<!-- Liens -->
+			<div class="collapse navbar-collapse" id="mainNavbar">
+				<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+					<li class="nav-item me-1"><h:link outcome="/home"
+							styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/home') ? 'nav-link active' : 'nav-link'}">
+      Accueil
+      </h:link></li>
+					<li class="nav-item me-1"><h:link outcome="/reserver"
+							styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/reserver') ? 'nav-link active' : 'nav-link'}">
+      Réserver
+      </h:link></li>
+					<li class="nav-item me-1"><h:link outcome="/reservation"
+							styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/reservation') ? 'nav-link active' : 'nav-link'}">
+      Réservations
+      </h:link></li>
+					<li class="nav-item me-1"><h:link outcome="/apropos"
+							styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/apropos') ? 'nav-link active' : 'nav-link'}">
+       À propos
+      </h:link></li>
+					<li style="positon:relative;left:10px;">
+					<h:form style="display:inline;">
+				<p:menuButton rendered="#{loginBean.loggedIn}" title="Profil"
+              styleClass="profile-menu-button" icon="pi pi-user">
+
+    <p:menuitem value="Settings" action="#{profilBean.goHome}" icon="pi pi-home" />
+    <p:menuitem value="Information" action="#{profilBean.viewInformations()}" icon="pi pi-info"
+    oncomplete="PF('infoWv').show();" update=":infoDlg" 
+     />
+     <p:menuitem value="Accompagnant" action="#{profilBean.toAccompagnantPage()}" />
+    <p:menuitem value="Edit Profil" action="#{profilBean.editProfil}" icon="pi pi-user-edit" />
+    <p:separator />
+    <p:menuitem value="Logout" action="#{loginBean.logout}" icon="pi pi-sign-out" />
+</p:menuButton>
+
+						</h:form>
+						<span>#{loginBean.connectedPerson.prenom}</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- Exemple de contenu -->
+	<div class=" py-4">
+		<!-- Main Content -->
+		<ui:insert name="content">
+			<!-- Carrousel -->
+			<div id="carouselSenTrans" class="carousel slide  mx-auto"
+				style="width: 90%;" data-bs-ride="carousel ">
+				<div class="carousel-inner">
+					<!-- Bus -->
+					<div class="carousel-item active">
+						<h:graphicImage value="#{resource['images/first.jpeg']}"
+							styleClass="d-block w-100" alt="Bus"
+							style="height:350px;  object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+							<h1>Bienvenue Dans SenTrans</h1>
+							<p>Votre confort, notre priorité</p>
+							<p:commandButton 
+								 class="btn text-white"
+								 value="Réserver maintenant"
+								 style="background-color:#ff3d00;"
+								 oncomplete="PF('dlgReservationWV').show();"
+								 update=":dlgReservation"
+							/>
+						</div>
+					</div>
+
+					<!-- Avion -->
+					<div class="carousel-item">
+						<h:graphicImage value="#{resource['images/avion.jpeg']}"
+							styleClass="d-block w-100" alt="Avion"
+							style="height:350px; object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+							<h1>Voyagez rapidement</h1>
+							<p>Des vols sécurisés à travers le monde</p>
+							<a href="#reservation" class="btn btn-primary">Réserver
+								maintenant</a>
+						</div>
+					</div>
+					<div class="carousel-item">
+						<h:graphicImage value="#{resource['images/bus4.jpeg']}"
+							styleClass="d-block 
+            w-100" alt="bus2"
+							style="height:350px;  object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+							<h1>Voyagez rapidement</h1>
+							<p>Des vols sécurisés à travers le monde</p>
+							<a href="#reservation" class="btn btn-primary">Réserver
+								maintenant</a>
+						</div>
+					</div>
+
+					<div class="carousel-item">
+						<h:graphicImage value="#{resource['images/valise.jpeg']}"
+							styleClass="d-block 
+            w-100" alt="bus2"
+							style="height:350px;  object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+							<h1>Voyagez rapidement</h1>
+							<p>Des vols sécurisés à travers le monde</p>
+							<a href="#reservation" class="btn btn-primary">Réserver
+								maintenant</a>
+						</div>
+					</div>
+
+
+					<div class="carousel-item">
+						<h:graphicImage value="#{resource['images/bus3.jpeg']}"
+							styleClass="d-block w-100" alt="Voiture"
+							style="height:350px;  object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+
+							<p>Confort et liberté pour vos trajets</p>
+							<a href="#reservation" class="btn btn-primary">Réserver
+								maintenant</a>
+						</div>
+					</div>
+
+					<div class="carousel-item">
+						<h:graphicImage value="#{resource['images/bus1.jpeg']}"
+							styleClass="d-block w-100" alt="Voiture"
+							style="height:350px;  object-fit:cover;" />
+						<div class="carousel-caption d-none d-md-block">
+
+							<p>Confort et liberté pour vos trajets</p>
+							<a href="#reservation" class="btn btn-primary">Réserver
+								maintenant</a>
+						</div>
+					</div>
+					
+					<!-- Contrôles -->
+					<button class="carousel-control-prev" type="button"
+						data-bs-target="#carouselSenTrans" data-bs-slide="prev">
+						<span class="carousel-control-prev-icon"></span>
+					</button>
+					<button class="carousel-control-next" type="button"
+						data-bs-target="#carouselSenTrans" data-bs-slide="next">
+						<span class="carousel-control-next-icon"></span>
+					</button>
+					
+				</div>
+			</div>
+
+			<!-- SERVICES FOR YOU -->
+
+			<!-- Section Nos Services -->
+			<section class="service-section w-100">
+				<div class="container">
+					<div class="row mb-5">
+						<div class="col-lg-6">
+							<p class="section-title">// Ce que nous faisons</p>
+							<h2 class="section-heading">Nos Services de Transport</h2>
+							<p class="text-dark">Nous offrons une solution complète pour
+								vos déplacements et expéditions : vente de tickets, transport
+								multimodal et sécurité des bagages.</p>
+						</div>
+					</div>
+
+					<div class="all-section w-100"
+						style="background-image: url('#{resource['images/home/map_bg.jpeg']}');">
+						<div class="row  gy-4  mx-auto" style="width: 65%;">
+
+							<div class="col-md-4">
+								<div class="intro-card p-4">
+									<p class="section-title">// What we do</p>
+									<h2 class="section-heading">Services for You</h2>
+									<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+										sed do eiusmod tempor incididunt ut labore.</p>
+								</div>
+							</div>
+
+							<!-- Bloc statistiques -->
+							<div class="col-md-4">
+								<div class="service-stats">
+									<h4>520+</h4>
+									<p>Employés &amp; Agents professionnels</p>
+									<h4>250+</h4>
+									<p>Départs quotidiens</p>
+									<h4>738+</h4>
+									<p>Destinations desservies</p>
+								</div>
+							</div>
+
+							<!-- Bloc 1 : Vente de Tickets -->
+							<div class="col-md-4">
+								<div class="service-card"
+									style="background-image: url('#{resource['images/home/ticket.jpeg']}');">
+									<h5>Vente de Tickets</h5>
+									<p>Réservez vos tickets facilement en ligne pour bus, avion
+										ou train.</p>
+									<a href="#">Lire plus →</a>
+								</div>
+							</div>
+
+							<!-- Bloc 2 : Sécurité des Bagages -->
+							<div class="col-md-4">
+								<div class="service-card"
+									style="background-image: url('#{resource['images/home/securite_valise.jpeg']}');">
+									<h5>Sécurité des Bagages</h5>
+									<p>Suivi numérique et sécurisation de vos bagages tout au
+										long du trajet.</p>
+									<a href="#">Lire plus →</a>
+								</div>
+							</div>
+
+							<!-- Bloc 3 : Transport Multimodal -->
+							<div class="col-md-4">
+								<div class="service-card"
+									style="background-image: url('#{resource['images/home/bus_backgroud.jpeg']}');">
+									<h5>Transport Multimodal</h5>
+									<p>Combinez plusieurs modes de transport pour un trajet
+										plus rapide.</p>
+									<a href="#">Lire plus →</a>
+								</div>
+							</div>
+
+							<!-- Bloc 4 : Gestion du Personnel -->
+							<div class="col-md-4">
+								<div class="service-card"
+									style="background-image: url('#{resource['images/home/agent_back.jpeg']}');">
+									<h5>Gestion du Personnel</h5>
+									<p>Outils pour gérer chauffeurs, avions, agents et trajets
+										en toute simplicité.</p>
+									<a href="#">Lire plus →</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- WORK PROCESS -->
+			<section class="py-5 bg-light text-center">
+				<div class="container">
+					<p class="section-title">// Notre Processus</p>
+					<h2 class="section-heading">Comment ça fonctionne</h2>
+
+					<div class="row g-4">
+						<div class="col-md-4">
+							<div class="process-step">
+								<div class="number">1</div>
+								<h6>Réservation</h6>
+								<p class="small text-muted">Choisissez votre destination et
+									achetez vos billets en ligne.</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="process-step">
+								<div class="number">2</div>
+								<h6>Enregistrement des Bagages</h6>
+								<p class="small text-muted">Chaque bagage reçoit un code
+									unique pour un suivi sécurisé.</p>
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="process-step">
+								<div class="number">3</div>
+								<h6>Transport Sécurisé</h6>
+								<p class="small text-muted">Voyagez confortablement grâce à
+									notre flotte moderne.</p>
+							</div>
+						</div>
+						<div class="col-md-3">
+							<div class="process-step">
+								<div class="number">4</div>
+								<h6>Arrivée &amp; Suivi</h6>
+								<p class="small text-muted">Recevez des notifications en
+									temps réel sur vos trajets et bagages.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+		</ui:insert>
+		
+			<p:dialog id="dlgReservation" widgetVar="dlgReservationWV"
+				style="border-radius:15px;" resizable="false" closable="true"
+				styleClass="w-50" header="Reservation">
+				<h:form id="reservationFormDialog">
+					<p:growl id="messages" showDetail="true" life="3000"
+						globalOnly="true" escape="false" position="bottom-right"
+						styleClass="d-block" />
+
+					<div class="container">
+						<h:outputLabel value="Départ" styleClass="form-label" />
+						<p:selectOneMenu value="#{doReservationBean.villeDep.id}"
+							required="true" styleClass="d-block" filter="true"
+							filterMatchMode="startsWith"
+							requiredMessage="Veuillez choisir une ville de départ.">
+							<f:selectItem itemLabel="-- Sélectionnez une ville --"
+								itemValue="" noSelectionOption="true" />
+							<f:selectItems value="#{doReservationBean.villes}" var="v"
+								itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							<p:ajax
+								listener="#{doReservationBean.findMatchedCompagnies()}"
+								update="listDesCompagnies"
+								 />
+						</p:selectOneMenu>
+
+						<h:outputLabel value="Destination" styleClass="form-label" />
+						<p:selectOneMenu value="#{doReservationBean.villeArr.id}"
+							styleClass="d-block" required="true" filter="true"
+							
+							filterMatchMode="startsWith"
+							requiredMessage="Veuillez choisir une ville d'arrivée.">
+							<f:selectItem itemLabel="-- Sélectionnez une ville --"
+								itemValue="" noSelectionOption="true" />
+							<f:selectItems value="#{doReservationBean.villes}" var="v"
+								itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							<p:ajax
+								listener="#{doReservationBean.findMatchedCompagnies()}" 
+								update="listDesCompagnies"
+								 />
+						</p:selectOneMenu>
+
+						<h:outputLabel value="Date" styleClass="form-label" />
+						 <p:datePicker id="dateVoyage"
+               				 value="#{doReservationBean.dateVoyage}"
+                			 mindate="#{doReservationBean.today}"
+                			 update="listDesCompagnies"
+                			 pattern="dd/MM/yyyy"
+                			 styleClass="form-control d-block my-1 py-1">
+               				 <p:ajax event="dateSelect"
+                  			 listener="#{doReservationBean.findMatchedCompagnies}"
+                  			 update="listDesCompagnies"
+                  			  />
+           				</p:datePicker>
+           				
+           				
+           				<h:outputLabel value="Compagnies" styleClass="form-label" />
+						<p:selectOneMenu value="#{doReservationBean.voyage.id}"
+							id="listDesCompagnies"
+							styleClass="d-block" required="true" filter="true"
+							filterMatchMode="startsWith"
+							requiredMessage="Veuillez choisir une ville d'arrivée.">
+							<f:selectItem itemLabel="-- Sélectionnez un compagnie --"
+								itemValue="" noSelectionOption="true" />
+							<f:selectItems value="#{doReservationBean.voyages}" var="c"
+								itemLabel="#{c.compagnie.nom} - Heur depart: ( #{c.heurDepart} )" itemValue="#{c.id}" />
+							 <p:ajax
+							listener="#{doReservationBean.calculPrixTotalv2()}"
+							update="prixTotalField" />
+						</p:selectOneMenu>
+           				
+           				<div class="form-group y-2">
+            		<label class="form-label">Accompagnants</label>
+            		 <p:selectManyMenu value="#{doReservationBean.selectedAccompagantsIds}">
+        			<f:selectItems value="#{doReservationBean.accompagnants}" var="accompagnant"
+                       itemLabel="#{accompagnant.nomComplet}" itemValue="#{accompagnant.id}" />
+                       <p:ajax
+							listener="#{doReservationBean.calculPrixTotalv2()}"
+							update="prixTotalField" />
+   					 </p:selectManyMenu>
+            	</div>
+            	<div class="form-group y-2">
+            		<label class="form-label">Prix total:</label>
+            		<h:inputText value="#{doReservationBean.prixTotal}"
+            		 disabled="true"
+            		 id="prixTotalField"
+            		 styleClass="form-control d-block"/>
+
+            	</div>
+            	
+				<!--  
+						<p:selectOneMenu id="voyageMenu" required="true"
+							requiredMessage=" le champ est obligatoire"
+							value="#{doReservationBean.voyage.id}" filter="true"
+							filterMatchMode="startsWith"
+							styleClass="form-control d-block my-1 py-1">
+							<f:selectItem itemLabel="Choisir un voyage" itemValue=""
+								noSelectionOption="true" />
+							<f:selectItems value="#{doReservationBean.correspondingVoyages}"
+								var="v" itemLabel="#{v.toString()}" itemValue="#{v.id}" />
+						</p:selectOneMenu>
+				-->
+						<!--                     optional                  
+
+						<p:selectBooleanCheckbox id="showExtraField"
+							value="#{doReservationBean.forSomeoneElse}">
+							<p:ajax update="inputPanel" />Pour une autre Personne
+   					    </p:selectBooleanCheckbox>
+
+						<p:outputPanel id="inputPanel">
+							<h:outputLabel value="Nom du Proprietaire"
+								styleClass="form-label"
+								rendered="#{doReservationBean.forSomeoneElse}" />
+							<p:inputText value="#{doReservationBean.ownerName}"
+								required="true" requiredMessage=" le champ est obligatoire"
+								rendered="#{doReservationBean.forSomeoneElse}"
+								placeholder="Etrer le nom  complet"
+								styleClass="form-control d-block my-1 py-1" />
+
+							<h:outputLabel value="Telephone" styleClass="form-label"
+								rendered="#{doReservationBean.forSomeoneElse}" />
+							<p:inputText value="#{doReservationBean.ownerTel}"
+								required="true" requiredMessage=" le champ est obligatoire"
+								rendered="#{doReservationBean.forSomeoneElse}"
+								placeholder="Etrer le nom  complet"
+								styleClass="form-control d-block my-1 py-1" />
+						</p:outputPanel>
+
+					-->
+
+					</div>
+					<p:separator />
+					
+					<p:commandButton action="#{doReservationBean.printText()}"
+					styleClass="ui-button-danger me-2"
+						value="valider"
+						oncomplete="if (!args.validationFailed) PF('dlgReservationWV').hide();"
+						process="@form" update="messages" />
+
+					<p:commandButton value="Annuler" icon="pi pi-times"
+						onclick="PF('dlgReservationWV').hide(); return false;"
+						styleClass="" />
+				</h:form>
+			</p:dialog>
+		
+		<p:dialog header="Information" modal="true" closable="true" id="infoDlg"
+			appendTo="@(body)"
+          resizable="false" widgetVar="infoWv" styleClass="custom-dialog" style="width:300px;">
+    <div class="payment-details">
+        <div class="detail-row">
+            <span class="label">Nom:</span>
+            <span class="value">#{loginBean.connectedPerson.nom}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Prenom:</span>
+            <span class="value">#{loginBean.connectedPerson.prenom}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Login:</span>
+            <span class="value">#{loginBean.connectedPerson.login}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Telephone:</span>
+            <span class="value">#{loginBean.connectedPerson.telephone}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Sexe:</span>
+            <span class="value">#{loginBean.connectedPerson.sex}</span>
+        </div>
+
+    </div>
+</p:dialog>
+		<!-- FOOTER -->
+			<footer>
+				<div class="container">
+					<div class="row gy-4">
+						<div class="col-md-3">
+							<h5>SenTrans</h5>
+							<p class="small">Votre partenaire de transport fiable et
+								sécurisé. Réservez vos tickets et suivez vos bagages en un clic.</p>
+						</div>
+						<div class="col-md-3">
+							<h6>Services</h6>
+							<ul class="list-unstyled small">
+								<li><a href="#">Vente de Tickets</a></li>
+								<li><a href="#">Transport Routier</a></li>
+								<li><a href="#">Sécurité des Bagages</a></li>
+							</ul>
+						</div>
+						<div class="col-md-3">
+							<h6>Liens Utiles</h6>
+							<ul class="list-unstyled small">
+								<li><a href="#">À propos</a></li>
+								<li><a href="#">Nos offres</a></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</div>
+						<div class="col-md-3">
+							<h6>Contact</h6>
+							<p class="small mb-0">Email: support@SenTrans.com</p>
+							<p class="small">Téléphone: +33 1 23 45 67 89</p>
+						</div>
+					</div>
+					<hr style="border-color: rgba(255, 255, 255, 0.15);" />
+					<div class="text-center small">&amp;copy; 2025 SenTrans. Tous
+						droits réservés.</div>
+				</div>
+			</footer>
+			
+
+	</div>
+
+	<!-- Bootstrap JS (nécessaire pour le menu mobile) -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script
+		src="#{request.contextPath}/resources/js/bootstrap.bundle.min.js">
+		
+	</script>
+</body>
+</html>

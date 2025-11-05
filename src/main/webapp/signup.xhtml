@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+<h:outputStylesheet library="css" name="bootstrap.min.css"/>
+<h:outputStylesheet library="css" name="custom.css"/>
+<h:outputStylesheet library="css" name="login.css"/>
+
+</h:head>
+<h:body>
+	<div class="container  shadow rounded" 
+		style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width:40%;padding: 20px;">
+		<h3 class="text-center mb-4"><b>Signup</b></h3>
+
+		<h:form enctype="multipart/form-data">
+			<div class="row mb-1">
+				<div class="form-group col">
+					<h:outputLabel value="Prenom" styleClass="form-label" />
+					<p:inputText styleClass="form-control"
+						value="#{signupBean.voyageur.prenom}" />
+				</div>
+				<div class="form-group col">
+					<h:outputLabel value="Nom" styleClass="form-label" />
+					<p:inputText styleClass="form-control"
+						value="#{signupBean.voyageur.nom}" />
+				</div>
+			</div>
+
+			<div class="row mb-1">
+				<div class="form-group col">
+					<h:outputLabel value="Login" styleClass="form-label" />
+					<p:inputText styleClass="form-control"
+						value="#{signupBean.voyageur.login}" />
+				</div>
+			</div>
+
+			<div class="row mb-1">
+				<div class="form-group col">
+					<h:outputLabel value="Mot de Pass" styleClass="form-label" />
+					<p:inputText styleClass="form-control"
+						value="#{signupBean.voyageur.motdepass}" />
+				</div>
+				<div class="form-group col">
+					<h:outputLabel value="Telephone" styleClass="form-label" />
+					<p:inputText styleClass="form-control"
+						value="#{signupBean.voyageur.telephone}" />
+				</div>
+			</div>
+
+			<div class="row mb-1">
+				<div class="form-group col">
+					<h:outputLabel value="Sexe" styleClass="form-label" />
+					<p:selectOneMenu id="depart" value="#{signupBean.voyageur.sex}" styleClass="form-select">
+						<f:selectItem itemLabel="Choisir le sexe" itemValue=""
+							noSelectionOption="true" />
+						<f:selectItem itemLabel="Homme" itemValue="M" />
+						<f:selectItem itemLabel="Femme" itemValue="F" />
+					</p:selectOneMenu>
+				</div>
+			<!--  	<div class="form-group col">
+					<h:outputLabel value="Photo de Profil" styleClass="form-label" />
+					<p:fileUpload value="#{signupBean.file}" mode="simple" styleClass="form-control"
+						skinSimple="true" />
+				</div>
+			-->
+			</div>
+
+			<div class="my-2">
+				<p:commandButton value="S'inscrire" action="#{signupBean.valider}"
+					update="@form" ajax="true" 
+					style="background-color: #f05d30;padding:3px; border:none;"
+					styleClass="w-100 rounded my-button"
+					 />
+			</div>
+
+		</h:form>
+		<div id="separator">
+			<span class="bar"></span> <span class="text">OR</span> <span
+				class="bar"></span>
+		</div>
+
+		<a href="#" class="d-block text-center" style="color:#f05d30;">New here? Signup</a>
+	</div>
+</h:body>
+</html>

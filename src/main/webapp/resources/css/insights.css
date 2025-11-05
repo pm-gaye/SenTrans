@@ -1,0 +1,54 @@
+body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            border-radius: 20px;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            font-size: 3em;
+            opacity: 0.85;
+        }
+
+        .card-content {
+            text-align: right;
+        }
+
+        .card-value {
+            font-size: 1.9em;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .card-label {
+            font-size: 1.1em;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+
+        /* Couleurs */
+        .card-purple { background: linear-gradient(135deg, #9b5de5, #6a4c93); }
+        .card-blue { background: linear-gradient(135deg, #4361ee, #4895ef); }
+        .card-red { background: linear-gradient(135deg, #ef476f, #f78c6b); }
+        .card-orange { background: linear-gradient(135deg, #f77f00, #fcbf49); }

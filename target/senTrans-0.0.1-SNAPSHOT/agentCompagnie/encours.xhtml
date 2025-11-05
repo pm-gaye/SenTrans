@@ -1,0 +1,107 @@
+<ui:composition template="/agentCompagnie/home.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+	<ui:define name="content">
+		<h:outputStylesheet library="css" name="agentHome.css" />
+		<h:outputStylesheet library="css" name="voyageDetails.css" />
+		
+	
+	<div class="container w-75 ">
+	<c:if test="#{empty agentPageBean.listVoyageEnCours}">
+        <div class="d-flex justify-content-center align-items-center" style="height:40vh;">
+            <h:outputText value="Pas de voyage en cours"
+                          style="font-size:1.5rem; color:#888; font-weight:500;" />
+        </div>
+    </c:if>
+<c:if test="#{not empty agentPageBean.listVoyageEnCours}">
+
+<div class="voyage-header">
+  <div class="voyage-col date">Date</div>
+  <div class="voyage-col trajet">Voyage</div>
+  <div class="voyage-col action">Details</div>
+  </div>
+	<div class="voyage-list">
+	<ui:repeat value="#{agentPageBean.listVoyageEnCours}" var="voyage">
+
+	<div class="voyage-item">
+    <div class="voyage-col date">
+    #{voyage.dateDepart}
+    </div>
+    <div class="voyage-col trajet">
+    #{voyage.itineraire.villeDep.nom} → #{voyage.itineraire.villeArr.nom}
+    </div>
+    <div class="voyage-col action">
+    
+    <h:form>
+    <p:commandButton  
+    	title="Details" icon="pi pi-eye" update=":detailDlg"
+		actionListener="#{agentPageBean.details(voyage)}"
+		oncomplete="PF('detailsWv').show();" 
+		class="detailnBtn"/>
+	<p:commandButton  
+		rendered="#{loginBean.connectedPerson.profil.libelle eq 'chauffeur'}"
+    	title="marquer comme terminé" icon="pi pi-stop-circle" 
+		actionListener="#{agentPageBean.terminerVoyage(voyage)}"
+		style="margin-left:2px;"
+		/>
+	</h:form>
+
+    </div>
+    </div>
+    
+    </ui:repeat>
+</div>
+</c:if>
+<p:dialog header="Détails du voyage" modal="true" closable="true" id="detailDlg"
+			appendTo="@(body)"
+          resizable="false" widgetVar="detailsWv" styleClass="custom-dialog">
+    <div class="payment-details">
+        <div class="detail-row">
+            <span class="label">Id Voyage</span>
+            <span class="value">#{agentPageBean.currentVoyage.id}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Date départ &amp; heure</span>
+            <span class="value">#{agentPageBean.currentVoyage.dateDepart} #{agentPageBean.currentVoyage.heurDepart}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Nombre de passagers</span>
+            <span class="value">#{agentPageBean.currentVoyage.nbredepassager}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Date d’arrivée</span>
+            <span class="value">#{agentPageBean.currentVoyage.dateArrivee}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Est pleine</span>
+            <span class="value">#{agentPageBean.currentVoyage.estPlaine}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Status</span>
+            <span class="status 
+                #{agentPageBean.currentVoyage.status eq 'ORGANISEE' ? 'status-organisee' :
+                  agentPageBean.currentVoyage.status eq 'ENCOURS' ? 'status-encours' :
+                  'status-terminee'}">
+                #{agentPageBean.currentVoyage.status}
+            </span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Prix</span>
+            <span class="value">#{agentPageBean.currentVoyage.prix}</span>
+        </div>
+    </div>
+</p:dialog>
+
+</div>
+	</ui:define>
+</ui:composition>

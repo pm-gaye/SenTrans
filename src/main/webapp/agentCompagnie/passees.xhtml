@@ -1,0 +1,36 @@
+<ui:composition template="/agentCompagnie/home.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+
+	<ui:define name="content">
+	<div class="container w-75 my-2">
+<c:if test="#{empty agentPageBean.listVoyageEffectue}">
+        <div class="d-flex justify-content-center align-items-center" style="height:40vh;">
+            <h:outputText value="Pas de Voyage Recent"
+                          style="font-size:1.5rem; color:#888; font-weight:500;" />
+        </div>
+</c:if>
+<c:if test="#{not empty agentPageBean.listVoyageEffectue}">
+	<div class="row fw-bold border-bottom pb-2 mb-3">
+		<div class="col-md-3">Date</div>
+		<div class="col-md-5">voyage</div>
+		<div class="col-md-2">Arrivee</div>
+	</div>
+	<ui:repeat value="#{agentPageBean.listVoyageEffectue}" var="voyage">
+		<div class="row align-items-center mb-2 py-2 border-bottom">
+			<div class="col-md-3">#{voyage.dateDepart} #{voyage.heurDepart}</div>
+			<div class="col-md-5">#{voyage.itineraire.villeDep.nom}  →
+				#{voyage.itineraire.villeArr.nom}</div>
+			<div class="col-md-2">
+				#{voyage.dateArrivee} - #{voyage.heurArrivee}
+			</div>
+			</div>
+			</ui:repeat>
+</c:if>
+		</div>
+	</ui:define>
+
+</ui:composition>

@@ -1,0 +1,167 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+		<h:form id="form">
+
+			<p:toolbar style="margin-bottom:10px;">
+				<p:toolbarGroup align="left">
+					<p:commandButton value="Ajouter" icon="pi pi-plus"
+						actionListener="#{agenceBean.prepareAjout}" update=":formDialog"
+						oncomplete="PF('dlgAgence').show();"
+						styleClass="ui-button-success" />
+				</p:toolbarGroup>
+
+				<p:toolbarGroup align="right">
+					<p:commandButton value="#{agenceBean.deleteButtonText}" icon="pi pi-trash"
+						id="deleteSelectedAgences"
+						actionListener="#{agenceBean.supprimerSelection}"
+						update=":form:table" styleClass="ui-button-danger"
+						disabled="#{!agenceBean.hasSelection()}">
+						
+						<p:confirm header="Confirmation"
+							message="voule vous vraiment supprimer tout ces agences?"
+							icon="pi pi-exclamation-triangle" />
+					</p:commandButton>
+				</p:toolbarGroup>
+			</p:toolbar>
+
+			<p:dataTable id="table" paginator="true" rows="10"
+				value="#{agenceBean.listDesAgences}" widgetVar="dtAgence"
+				rowKey="#{agence.id}" selectionRowMode="add"
+				selection="#{agenceBean.selection}"
+				selectionMode="multiple" var="agence">
+
+				<f:facet name="Moyen-table-header">
+					<div class="Agence-table-header">
+						<span style="font-weight: bold;">Agence</span> <span
+							class="filter-container ui-input-icon-left"> <i
+							class="pi pi-search"></i> <p:inputText id="globalFilter"
+								onkeyup="PrimeFaces.debounce(() => PF('dtAgence').filter())"
+								placeholder="Search" />
+						</span>
+					</div>
+				</f:facet>
+				<p:ajax event="rowSelect" update=":form:deleteSelectedAgences" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedAgences" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedAgences" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedAgences" />
+				<p:ajax event="toggleSelect" update=":form:deleteSelectedAgences" />
+
+				<p:column selectionMode="multiple" />
+
+				<p:column headerText="id">
+                #{agence.id}
+            </p:column>
+				<p:column headerText="Nom Agence">
+                #{agence.nom}
+            </p:column>
+				<p:column headerText="Nombre de Agents">
+                #{agence.nbreemployee}
+            </p:column>
+				<p:column headerText="Adresse">
+                #{agence.adresse}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{agenceBean.prepareEdit(agence)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="PF('dlgAgence').show();" />
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{agenceBean.delete(agence)}" update=":form:table"
+						styleClass="ui-button-danger me-1">
+						<p:confirm header="Confirmation"
+							message="Delete the selected products?"
+							icon="pi pi-exclamation-triangle" />
+					</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+
+
+		<p:dialog header="Ajouter un Agent" widgetVar="dlgAgence"
+			modal="true" resizable="false" closable="true">
+			<h:form id="formDialog">
+
+				<div class="container">
+					<div class="row m-1">
+						<div class="col form-group">
+							<h:outputLabel for="nonbreEmployee" value="Nombre d'employee*:"
+								styleClass="form-label" />
+							<p:inputNumber id="nonbreEmployee"
+								value="#{agenceBean.currentAgence.nbreemployee}" required="true"
+								styleClass="form-control" />
+						</div>
+						<div class="col form-group">
+							<h:outputLabel for="nomAgence" value="Nom de l'agence :"
+								styleClass="form-label" />
+							<p:inputText id="nomAgence"
+								value="#{agenceBean.currentAgence.nom}" required="true"
+								styleClass="form-control" />
+						</div>
+					</div>
+
+					<div class="row m-1">
+						<div class="col form-group">
+							<h:outputLabel for="adresse" value="Adresse*:"
+								styleClass="form-label" />
+							<p:inputText id="adresse"
+								value="#{agenceBean.currentAgence.adresse}" required="true"
+								styleClass="form-control" />
+						</div>
+						<div class="col form-group">
+							<h:outputLabel for="telephone" value="Telephone :"
+								styleClass="form-label" />
+							<p:inputText id="telephone"
+								value="#{agenceBean.currentAgence.telephone}" required="true"
+								styleClass="form-control" />
+						</div>
+					</div>
+
+					<div class="row m-1">
+						<div class="col form-group">
+							<h:outputLabel for="email" value="Email*:"
+								styleClass="form-label" />
+							<p:inputText id="email" value="#{agenceBean.currentAgence.email}"
+								required="true" styleClass="form-control" />
+						</div>
+						<div class="col form-group">
+							<h:outputLabel for="numeroFixe" value="Numero fixe :"
+								styleClass="form-label" />
+							<p:inputText id="numero"
+								value="#{agenceBean.currentAgence.numerofixe}" required="true"
+								styleClass="form-control" />
+						</div>
+					</div>
+
+
+				</div>
+
+				<p:separator />
+
+				<p:commandButton value="Enregistrer" icon="pi pi-check"
+					actionListener="#{agenceBean.ajouter}" update=":form:table"
+					oncomplete="if (!args.validationFailed) PF('dlgAgence').hide();"
+					styleClass="ui-button-success me-2" />
+
+				<p:commandButton value="Annuler" icon="pi pi-times"
+					onclick="PF('dlgAgence').hide(); return false;" />
+			</h:form>
+		</p:dialog>
+
+	</ui:define>
+</ui:composition>

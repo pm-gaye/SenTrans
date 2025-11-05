@@ -1,0 +1,73 @@
+/* Taille et apparence globale */
+
+.custom-dialog .ui-dialog-content {
+
+	padding: 25px 35px;
+    color: #333;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    min-width: 550px; /* largeur minimale */
+}
+
+/* Conteneur des lignes */
+.payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* espace vertical entre les lignes */
+}
+
+/* Chaque ligne label + valeur */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+/* Largeur fixe pour les labels */
+.label {
+    color: #666;
+    font-size: 14px;
+    min-width: 220px; /* garantit que le texte ne colle pas à la valeur */
+    font-weight: 500;
+}
+
+/* Valeur alignée à droite */
+.value {
+    font-weight: 500;
+    color: #111;
+    text-align: right;
+    max-width: 250px;
+    word-wrap: break-word;
+}
+
+/* Statut (badge coloré) */
+.status {
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Couleurs selon le statut */
+.status-organisee {
+    background-color: #e6f8ec;
+    color: #1a7f37;
+}
+
+.status-encours {
+    background-color: #fff6e5;
+    color: #b26b00;
+}
+
+.status-terminee {
+    background-color: #fdeaea;
+    color: #b91c1c;
+}
+.detailnBtn{
+	border:2px solid white;
+	background-color:none;
+	color:gray;
+}

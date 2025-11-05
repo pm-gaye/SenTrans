@@ -1,0 +1,95 @@
+  
+  .travel-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+}
+.travel-card:hover {
+  transform: translateY(-4px);
+}
+.btn-whatsapp {
+  background-color: #25D366;
+  color: white;
+}
+.btn-whatsapp:hover {
+  background-color: #1eb45a;
+  color: white;
+}
+  
+  .travel-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+      background-color: #fff;
+      max-width: 380px;
+      margin: 20px auto;
+    }
+
+    .travel-header {
+      position: relative;
+      background-color: #f8f9fa;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .travel-header .img {
+      width: 100%;
+      height: 200px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .travel-header .slogan {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      text-align: right;
+      font-weight: 500;
+      color: #000;
+      line-height: 1.2;
+    }
+
+    .travel-body {
+      padding: 1rem 1.5rem;
+    }
+
+    .travel-body h5 {
+      color: #0056b3;
+      font-weight: 600;
+    }
+
+    .travel-body .date {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .price-box {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 0.6rem;
+      text-align: center;
+      margin-top: 0.6rem;
+      font-weight: 500;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    .price-box span {
+      color: #0d6efd;
+    }
+
+    .travel-footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1eb45a;
+      color: white;
+    }

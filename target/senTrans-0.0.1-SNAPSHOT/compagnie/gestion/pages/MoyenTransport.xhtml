@@ -1,0 +1,204 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                >
+
+    <ui:define name="content">
+        
+         
+        <h:form id="form">
+        
+        <p:toolbar style="margin-bottom:10px;">
+        <p:toolbarGroup align="left">
+            <p:commandButton value="Ajouter" icon="pi pi-plus"
+                              actionListener="#{moyenTransportBean.prepareAjout}"
+                              update=":formDialog" 
+                              oncomplete="PF('dlgMoyenTransport').show();"
+                              styleClass="ui-button-success me-2" />
+        </p:toolbarGroup>
+
+        <p:toolbarGroup align="right">
+            <p:commandButton value="#{moyenTransportBean.deleteButtonText}" icon="pi pi-trash"
+                             id="delete-selected-moyenTranport"
+                             actionListener="#{moyenTransportBean.supprimerSelection}"
+                             update="@this"
+                             styleClass="ui-button-danger" 
+                             disabled="#{!moyenTransportBean.hasSelection()}" 
+             >
+                       <p:confirm header="Confirmation" 
+             message="Delete the selected products?"
+             icon="pi pi-exclamation-triangle" 
+             />
+                           
+            </p:commandButton>
+        </p:toolbarGroup>
+    </p:toolbar>
+    
+        <p:dataTable id="table" 
+        paginator="true" 
+        paginatorPosition="bottom"
+        rows="10" value="#{moyenTransportBean.listDesMoyenTransports}" 
+        var="moyenTransport"
+        widgetVar="dtMoyenTransport"
+        selectionRowMode="add"
+        selectionMode="multiple"
+        scrollable="true"
+        selection="#{moyenTransportBean.selection}"
+        rowKey="#{moyenTransport.id}"
+        >
+        <f:facet name="header">
+                <div class="Moyen-table-header">
+                    <span style="font-weight: bold;">Moyens de Transport</span>
+                    <span class="filter-container ui-input-icon-left"> <i class="pi pi-search"></i>
+                        <p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('dtMoyenTransport').filter())" placeholder="Search" />
+                    </span>
+                </div>
+         </f:facet>
+         
+         
+        
+            <p:ajax event="rowSelect" update=":form:delete-selected-moyenTranport" />
+            <p:ajax event="rowUnselect" update=":form:delete-selected-moyenTranport" />
+            <p:ajax event="rowSelectCheckbox" update=":form:delete-selected-moyenTranport" />
+            <p:ajax event="rowUnselectCheckbox" update=":form:delete-selected-moyenTranport" />
+            <p:ajax event="toggleSelect" update=":form:delete-selected-moyenTranport" />
+            
+            <p:column selectionMode="multiple" style="width:50px" />   
+                     
+            <p:column headerText="ID" filterBy="#{moyenTransport.id}" sortBy="#{moyenTransport.id}">
+                #{moyenTransport.id}
+            </p:column>
+            <p:column headerText="Libelle" filterBy="#{moyenTransport.libelle}" sortBy="#{moyenTransport.libelle}">
+                #{moyenTransport.libelle}
+            </p:column>
+            <p:column headerText="Nombre de places" filterBy="#{moyenTransport.nbreplace}" sortBy="#{moyenTransport.nbreplace}">
+                #{moyenTransport.nbreplace}
+            </p:column>
+            <p:column headerText="Immatricule" filterBy="#{moyenTransport.immatricule}" sortBy="#{moyenTransport.immatricule}">
+                #{moyenTransport.immatricule}
+            </p:column>
+            <p:column headerText="Actions" style="width:200px; text-align:center">
+                <p:commandButton icon="pi pi-pencil" title="Modifier"
+                                 actionListener="#{moyenTransportBean.prepareEdit(moyenTransport)}"
+                                 update=":formDialog" styleClass="ui-button-warning me-1" 
+                                 oncomplete="PF('dlgMoyenTransport').show();"
+                                 />
+                <p:commandButton icon="pi pi-info" title="Détails"
+                                 actionListener="#{moyenTransportBean.detail(moyenTransport)}"
+                                 update=":detailDlg" styleClass="ui-button-info me-1"
+                                 oncomplete="PF('detailDlgWV').show();"
+                                  />
+
+                <p:commandButton icon="pi pi-trash" title="Supprimer"
+                                 actionListener="#{moyenTransportBean.delete(moyenTransport)}"
+                                 update=":form:table" styleClass="ui-button-danger me-1"
+                                
+                                  />
+            </p:column>
+        </p:dataTable>
+        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+            <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+        </p:confirmDialog>
+    </h:form>
+    
+    
+<p:dialog header="Ajouter une MoyenTransport" widgetVar="dlgMoyenTransport"
+          modal="true" resizable="false" closable="true">
+    <h:form id="formDialog">
+    <p:messages id="msgs" autoUpdate="true" showDetail="true" />
+    
+        <div class="container">
+        
+        <div class="row mb-1">
+
+				<div class="form-group col">
+				    <h:outputLabel for="nbreplace" value="Nombre de place*:" styleClass="form-label" />
+				    <p:inputNumber id="nbreplace" value="#{moyenTransportBean.currentMoyenTransport.nbreplace}"
+				     required="true" 
+				     styleClass="form-control"
+				     />
+				</div>
+				
+				<div class="form-group col">
+				    <h:outputLabel for="Matricule" 
+				    value="Matricule*:" 
+				    styleClass="form-label" 
+				    />
+				    <p:inputText id="matricule" 
+				    value="#{moyenTransportBean.currentMoyenTransport.immatricule}" 
+				    required="true" 
+				    styleClass="form-control"
+				    />
+				</div>
+			</div>
+			<div class="row mb-1">
+				<div class="form-group col">
+				    <h:outputLabel for="marque" value="Marque*:" styleClass="form-label" />
+				    <p:inputText id="marque" value="#{moyenTransportBean.currentMoyenTransport.marque}"
+				     required="true" 
+				     styleClass="form-control"
+				     />
+				</div>
+				
+				<div class="form-group col">
+				    <h:outputLabel for="model" 
+				    value="Model*:" 
+				    styleClass="form-label" 
+				    />
+				    <p:inputText id="model" 
+				    value="#{moyenTransportBean.currentMoyenTransport.model}" 
+				    required="true" 
+				    styleClass="form-control"
+				    />
+				</div>
+			</div>			
+				
+				<div class="row mb-1">
+			    <div class="form-group col">
+				    <h:outputLabel for="libelle" value="Libelle*:" styleClass="form-label" />
+				    <p:inputText id="libelle" value="#{moyenTransportBean.currentMoyenTransport.libelle}"
+				     required="true" 
+				     styleClass="form-control"
+				     />
+				  </div>
+			      </div>
+			      
+			
+			</div>
+			
+
+        <p:separator />
+
+        <p:commandButton value="Enregistrer" icon="pi pi-check"
+                         action="#{moyenTransportBean.ajouter}"
+                         update=":form:table"
+                         oncomplete="if (!args.validationFailed) PF('dlgMoyenTransport').hide();"
+                         styleClass="ui-button-success me-2" />
+
+        <p:commandButton value="Annuler" icon="pi pi-times"
+                         onclick="PF('dlgMoyenTransport').hide(); return false;" />
+    </h:form>
+</p:dialog>
+<p:dialog
+header="moyen de transport"
+widgetVar="detailDlgWV"
+id="detailDlg"
+modal="true"
+resizeble="false"
+styleClass="w-50"
+>
+<p><em>the detail goes here...</em></p>
+<h:outputText value="id voiture: #{moyenTransportBean.currentMoyenTransport.id}" styleClass="d-block"/>
+<h:outputText value="Immatricule: #{moyenTransportBean.currentMoyenTransport.immatricule}" styleClass="d-block"/>
+<h:outputText value="Marque : #{moyenTransportBean.currentMoyenTransport.marque}" styleClass="d-block"/>
+<h:outputText value="Model: #{moyenTransportBean.currentMoyenTransport.model}" styleClass="d-block"/>
+<h:outputText value="Nombre de place: #{moyenTransportBean.currentMoyenTransport.nbreplace}" styleClass="d-block"/>
+
+</p:dialog>
+
+    </ui:define>
+</ui:composition>

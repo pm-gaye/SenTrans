@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+<h:head>
+<style>
+.voyage-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem; /* espace entre les colonnes */
+	padding: 8px 0;
+	border-bottom: 1px solid #ddd;
+}
+
+.voyage-col {
+	flex: 1;
+}
+
+.voyage-col.action {
+	flex: 0 0 180px; /* largeur fixe */
+	display: flex;
+	gap: 0.5rem;
+}
+
+.voyage-col.response {
+	flex: 0 0 120px;
+	text-align: center;
+}
+</style>
+	<title>Transport Company</title>
+	<h:outputStylesheet library="css" name="bootstrap.min.css" />
+	<h:outputStylesheet library="css" name="custom.css" />
+	<h:outputStylesheet library="css" name="agentHome.css" />
+	<h:outputStylesheet library="css" name="voyageDetails.css" />
+	
+	
+	
+	<h:outputStylesheet library="css" name="login.css" />
+</h:head>
+<div class="container-fluid py-3 bg-white shadow-sm " style="margin-bottom:100px;position: sticky;
+    top: 0;
+    z-index: 1050;">
+  <div class="d-flex justify-content-between align-items-center" style="padding:0px;" >
+
+    <!-- Logo -->
+    <div class="d-flex align-items-center" >
+      <a class="navbar-brand d-flex align-items-center" href="#"
+				style="padding: 0px;"> <h:graphicImage
+					value="#{resource['images/logo.png']}" alt="Logo" width="100"
+					style="object-fit:cover;" class="me-2" />
+			</a>
+    </div>
+
+    <!-- Navigation -->
+    <ul class="nav align-items-center gap-3">
+      <li class="nav-item">
+        <h:link 
+        
+        outcome="/agentCompagnie/home"
+                        styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/agentCompagnie/home') ? 'nav-link active fancy-link' : 'nav-link fancy-link'} text-dark fw-semibold small text-uppercase">
+                     À faire
+                </h:link>
+      </li>
+      <li class="nav-item">
+        <h:link outcome="/agentCompagnie/encours"
+                        styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/agentCompagnie/encours') ? 'nav-link active fancy-link' : 'nav-link fancy-link'} text-dark fw-semibold small text-uppercase">
+                     En Cours
+                </h:link>
+      </li>
+      <li class="nav-item">
+        <h:link outcome="/agentCompagnie/passees"
+                        styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/agentCompagnie/passees') ? 'nav-link active fancy-link' : 'nav-link fancy-link'} text-dark fw-semibold small text-uppercase">
+                     Déjà faits
+                </h:link>
+      </li>
+      <li class="nav-item" >
+        <h:form style="display:inline;">
+				<p:menuButton rendered="#{loginBean.loggedIn}" title="Profil"
+              styleClass="profile-menu-button" icon="pi pi-user"
+              overlay="true" appendTo="@(body)" >
+
+    <p:menuitem value="Settings" action="#{profilBean.goHome}" icon="pi pi-home" />
+    <p:menuitem value="Information" actionListener="#{profilBean.viewInformations()}" oncomplete="PF('infoWv').show();" update=":infoDlg" icon="pi pi-info" />
+    <p:menuitem value="Edit Profil" action="#{profilBean.editProfil}" icon="pi pi-user-edit" />
+    <p:separator />
+    <p:menuitem value="Logout" action="#{loginBean.logout}" icon="pi pi-sign-out" />
+</p:menuButton>
+
+						</h:form>
+						<span>#{loginBean.connectedPerson.prenom}</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+
+<ui:insert name="content">
+
+<div class="container w-75   my-2">
+<c:if test="#{empty agentPageBean.agentListVoyage}">
+        <div class="d-flex justify-content-center align-items-center" style="height:40vh;">
+            <h:outputText value="Pas de Voyage Programmé Pour Vous"
+                          style="font-size:1.5rem; color:#888; font-weight:500;" />
+        </div>
+</c:if>
+<c:if test="#{not empty agentPageBean.agentListVoyage}">
+
+<div class="voyage-header">
+  <div class="voyage-col date">Date</div>
+  <div class="voyage-col trajet">Voyage</div>
+  <div class="voyage-col action">Action</div>
+  <div class="voyage-col response">response</div>
+  
+</div>
+
+<div class="voyage-list">
+	<ui:repeat value="#{agentPageBean.agentListVoyage}" var="voyage">
+		<div class="voyage-item">
+			<div class="voyage-col date">#{voyage.dateDepart}</div>
+			<div class="voyage-col trajet">
+				#{voyage.itineraire.villeDep.nom} → #{voyage.itineraire.villeArr.nom}
+			</div>
+			<div class="voyage-col action">
+				<h:form id="form">
+					<!-- Bouton Accepter -->
+					<p:commandButton 
+						icon="pi pi-check"
+						title="Accepter"
+						action="#{agentPageBean.valider(voyage)}"
+						styleClass="btn-accept p-button-rounded p-button-text" 
+						disabled="#{agentPageBean.getAgentVoyageStatus(voyage) eq 'validee'}"
+						/>
+
+					<!-- Bouton Rejeter -->
+					<p:commandButton 
+						icon="pi pi-times"
+						title="Rejeter"
+						action="#{agentPageBean.rejeter}" 
+						disabled="#{agentPageBean.getAgentVoyageStatus(voyage) eq 'validee'}"
+						styleClass="btn-reject p-button-rounded p-button-text" />
+					<p:commandButton 
+    rendered="#{loginBean.connectedPerson.profil.libelle eq 'chauffeur'}"
+    disabled="#{(voyage.status eq 'ENCOURS')}"
+    icon="pi pi-play"
+    style="margin-left:4px;"
+    title="Marquer en cours"
+    action="#{agentPageBean.marquerEncours(voyage)}"
+/>
+
+				</h:form>    
+			</div>
+			<div class="voyage-col response">
+				#{agentPageBean.getAgentVoyageStatus(voyage)}
+			</div>
+		</div>
+	</ui:repeat>
+</div>
+
+	</c:if>
+
+</div>
+
+</ui:insert>
+<p:dialog header="Information" modal="true" closable="true" id="infoDlg"
+			appendTo="@(body)"
+          resizable="false" widgetVar="infoWv" styleClass="custom-dialog" style="width:300px;">
+    <div class="payment-details">
+        <div class="detail-row">
+            <span class="label">Nom:</span>
+            <span class="value">#{loginBean.connectedPerson.nom}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Prenom</span>
+            <span class="value">#{loginBean.connectedPerson.prenom}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Login</span>
+            <span class="value">#{loginBean.connectedPerson.login}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Telephone</span>
+            <span class="value">#{loginBean.connectedPerson.telephone}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="label">Sexe</span>
+            <span class="value">#{loginBean.connectedPerson.sex}</span>
+        </div>
+
+    </div>
+</p:dialog>
+
+</html>

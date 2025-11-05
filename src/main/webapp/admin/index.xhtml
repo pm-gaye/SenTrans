@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+      	xmlns:f="http://xmlns.jcp.org/jsf/core">
+      
+<h:head>
+	<title>Dashboard</title>
+	
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+	<style>
+	.Moyen-table-header{
+	  display:flex;
+	  justify-content:space-between;
+	}
+	.sidebar{
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #212121;
+            padding: 20px 0;
+            padding:5px;
+            transition: all 0.3s;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.247);
+            font-family: system-ui;  
+	}
+	.mainContent{
+	margin-left: 250px;
+    padding: 20px;
+	overflow-y: auto;
+	}
+    .sidebar .nav-link {
+        margin-bottom:4px;
+        color: white;
+        border-radius: 6px;
+        transition: all 0.2s ease-in-out;
+    }
+    .sidebar .nav-link:hover {
+        background-color: #0d6efd;
+        color: white !important;
+    }
+    .sidebar .nav-link.active {
+        background-color: #0d6efd !important;
+        color: white !important;
+        font-weight: bold;
+    }
+</style>
+
+</h:head>
+
+<h:body>
+	<div class="container-fluid ">
+		
+			<!-- Sidebar -->
+			<div class=" sidebar bg-dark text-white vh-100">
+				<h4 class="p-3"><b>DashBoard</b></h4>
+				<hr/>
+			<ul class="nav flex-column">
+
+    <li class="nav-item">
+        <h:link outcome="/admin/index"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/index') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Compagnie
+        </h:link>
+    </li>
+    
+    <li class="nav-item">
+        <h:link outcome="/admin/voyageur"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/voyageur') ? 'nav-link active' : 'nav-link'}">
+            <i class="pi pi-users"></i>Voyageur
+        </h:link>
+    </li>
+
+     <li class="nav-item">
+        <h:link outcome="/admin/administrateurs"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/Administrateurs') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Administrateurs
+        </h:link>
+    </li>
+    <li class="nav-item">
+        <h:link outcome="/admin/Roles"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/Roles') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Roles
+        </h:link>
+    </li>
+    <li class="nav-item">
+        <h:link outcome="/admin/Permissions"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/permissions') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Permissions
+        </h:link>
+    </li>
+</ul>
+			
+			<div style="position:absolute;bottom=5px;">
+			<hr/>
+				#{loginBean.connectedPerson.login}
+				<p:commandButton 
+    				style="border-radius:5px"
+    				action="#{loginBean.logout}" 
+    				icon="pi pi-sign-out" 
+    				styleClass="ui-button-danger d-block" />
+			</div>
+
+			</div>
+
+			<!-- Main Content -->
+			<div class=" mainContent 100-vh">
+				<ui:insert name="content">
+               	
+		<h:form id="form">
+
+
+			<p:toolbar style="margin-bottom:10px;" >
+				<p:toolbarGroup align="left">
+					<p:commandButton value="Ajouter" icon="pi pi-plus"
+						actionListener="#{compagnieBean.prepareAjout}" update=":formDialog"
+						oncomplete="PF('dlgCompagnie').show();"
+						styleClass="ui-button-success" />
+				</p:toolbarGroup>
+
+				<p:toolbarGroup align="right">
+					<p:commandButton value="#{compagnieBean.deleteButtonText}" icon="pi pi-trash"
+						id="deleteSelectedCompagnie"
+						actionListener="#{compagnieBean.supprimerSelection}"
+						update=":form:table" styleClass="ui-button-danger"
+						disabled="#{!compagnieBean.hasSelection()}" >
+						<p:confirm header="Confirmation"
+						message="Delete the selected Compagnie?"
+						icon="pi pi-exclamation-triangle" />
+						</p:commandButton>
+				</p:toolbarGroup>
+			</p:toolbar>
+
+			<p:dataTable id="table" paginator="true" rows="10"
+				widgetVar="dtCompagnie" value="#{compagnieBean.listDesCompagnies}"
+				var="compagnie" selectionRowMode="add" selectionMode="multiple"
+				scrollable="true" selection="#{compagnieBean.selection}"
+				rowKey="#{compagnie.id}">
+
+				        <f:facet name="header">
+                <div class="Moyen-table-header">
+                    <span style="font-weight: bold;">Compagnie</span>
+                    <span class="filter-container ui-input-icon-left"> <i class="pi pi-search"></i>
+                        <p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('dtCompagnie').filter())" placeholder="Search" />
+                    </span>
+                </div>
+         </f:facet>
+				
+				<p:ajax event="rowSelect" update=":form:deleteSelectedCompagnie" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedCompagnie" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedCompagnie" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedCompagnie" />
+				<p:ajax event="toggleSelect" update=":form:deleteSelectedCompagnie" />
+
+                <p:column selectionMode="multiple" />
+                
+				<p:column headerText="id" filterBy="#{compagnie.id}"
+					sortBy="#{compagnie.id}">
+                #{compagnie.id}
+            </p:column>
+				<p:column headerText="Nom" filterBy="#{compagnie.nom}"
+					sortBy="#{compagnie.nom}">
+                #{compagnie.nom}
+            </p:column>
+				<p:column headerText="Email" filterBy="#{compagnie.email}"
+					sortBy="#{compagnie.description}">
+                #{compagnie.email}
+            </p:column>
+            <p:column headerText="Logo" style="width:120px; text-align:center">
+   				 <h:graphicImage value="/image/#{compagnie.img}" width="80" height="80" alt="Logo de #{compagnie.nom}" />
+			</p:column>
+            
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{compagnieBean.prepareEdit(compagnie)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="if (!args.validationFailed) PF('dlgCompagnie').hide();" />
+
+      				 <p:commandButton icon="pi pi-info" title="Détails"
+                                 actionListener="#{compagnieBean.detail(moyenTransport)}"
+                                 update=":detailDlg" styleClass="ui-button-info me-1"
+                                 oncomplete="PF('detailDlgWV').show();"
+                                  />
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{compagnieBean.delete(compagnie)}"
+						update=":form:table" styleClass="ui-button-danger me-1" >
+						<p:confirm header="Confirmation"
+						message="Delete the selected Compagnie?"
+						icon="pi pi-exclamation-triangle" />
+						</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+                
+              <p:dialog header="Ajouter une Compagnie" widgetVar="dlgCompagnie"
+			modal="true" resizable="false" closable="true">
+			<h:form id="formDialog">
+			<div class="row">
+				<div class="col">
+
+					<h:outputLabel for="nomCompagnie" value="Nom de la Compagnie*:" 
+					class="form-label"
+					/>
+					<p:inputText id="nomDuService" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.nom}"
+						 required="true"
+					 />
+				</div>
+				<div class="col">
+					<h:outputLabel for="email" value="Email" class="form-control"/>
+
+					<p:inputText id="email" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.email}" 
+						required="true"
+					 />
+				</div>
+			</div>
+			<div class="row">
+			<div class="col">
+					<h:outputLabel for="adresse" value="Adresse" class="form-label"/>
+
+					<p:inputText id="adresse" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.adresse}" 
+						required="true"
+					 />
+				</div>
+				
+					<div class="col">
+					<h:outputLabel for="numeroFixe" value="Numero Fixe" class="form-label" />
+
+					<p:inputText id="numerofixe" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.numerofixe}" 
+						required="true"
+					 />
+				</div>
+			</div>
+					
+			<div class="row">
+				<div class="col">
+					<h:outputLabel for="email" value="Telephone" class="form-control" />
+
+					<p:inputText id="telephone" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.telephone}" 
+						required="true"
+					 />
+					</div>
+					
+					<div class="col">
+					<h:outputLabel for="email" value="Type Compagnie" class="form-control"/>
+
+					<p:inputText id="typeCompagnie" class="form-control d-block"
+						value="#{compagnieBean.currentCompagnie.typeCompagnie}" 
+						required="true"
+					 />
+				</div>
+				
+			</div>
+
+				<p:separator />
+
+				<p:commandButton value="Enregistrer" icon="pi pi-check"
+					actionListener="#{compagnieBean.ajouter}" update=":form:table"
+					oncomplete="PF('dlgService').hide();"
+					styleClass="ui-button-success me-2" />
+
+				<p:commandButton value="Annuler" icon="pi pi-times"
+					onclick="PF('dlgService').hide(); return false;" />
+			</h:form>
+		</p:dialog>
+		
+		<p:dialog
+header="moyen de transport"
+widgetVar="detailDlgWV"
+id="detailDlg"
+modal="true"
+resizeble="false"
+styleClass="w-50"
+>
+<p><em>the detail goes here...</em></p>
+
+
+</p:dialog>
+		
+                
+            </ui:insert>
+			</div>
+		
+	</div>
+</h:body>
+</html>

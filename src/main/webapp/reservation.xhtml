@@ -1,0 +1,32 @@
+<ui:composition template="/home.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+	
+	  <h:outputStylesheet library="css" name="historicReservation.css" />
+
+<div class="my-2">
+    <ui:repeat value="#{historiqueReservation.clientReservations}" var="reservation">
+    
+    <div class="ticket-container w-75 mx-auto">
+
+    <div class="ticket my-2">
+      <div class="ticket-header">
+        <div>Ticket ##{reservation.numero}<span>·#{reservation.voyage.dateDepart}</span></div>
+        <div class="etat ok">#{reservation.voyage.status}</div>
+      </div>
+      <div class="ticket-info">
+        <div class="voyage">#{reservation.voyage.itineraire.villeDep.nom}<span class="arrow">→</span>#{reservation.voyage.itineraire.villeArr.nom}</div>
+        <div>#{reservation.voyage.compagnie.nom}</div>
+      </div>
+    </div>
+</div>
+    </ui:repeat>
+    
+  </div>
+  </ui:define>
+</ui:composition>

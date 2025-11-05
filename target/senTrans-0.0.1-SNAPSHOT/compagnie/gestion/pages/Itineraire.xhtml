@@ -1,0 +1,232 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+
+	<ui:define name="content">
+
+	
+		
+		<h:form id="form">
+			<p:toolbar style="margin-bottom:10px;">
+			<p:toolbarGroup align="left">
+				<p:commandButton value="Ajouter" icon="pi pi-plus"
+					actionListener="#{itineraireBean.prepareAjout}"
+					update=":formDialog" oncomplete="PF('dlgItineraire').show();"
+					styleClass="ui-button-success" />
+			</p:toolbarGroup>
+
+			<p:toolbarGroup align="right">
+				<p:commandButton value="#{itineraireBean.deleteButtonText}" icon="pi pi-trash"
+				id="deleteSelectedItineraire"
+					actionListener="#{itineraireBean.supprimerSelection}"
+					update=":form:table" styleClass="ui-button-danger"
+					disabled="#{!itineraireBean.hasSelection()}" >
+					<p:confirm header="supprimer" message="voulez-vous vraiement suprrimer cette itineraire"/>
+					
+					</p:commandButton>
+					
+			</p:toolbarGroup>
+			</p:toolbar>
+			<p:dataTable id="table" 
+			    paginator="true" 
+			    rows="10"
+				value="#{itineraireBean.listDesItineraires}" 
+				var="itineraire"
+				widgetVar="dtItineraire" 
+				selectionRowMode="add"
+				selectionMode="multiple" 
+				scrollable="true"
+				selection="#{itineraireBean.selection}"
+				paginatorPosition="bottom"
+				rowKey="#{itineraire.id}">
+				>
+				
+				<f:facet name="header">
+					<div class="Moyen-table-header">
+						<span style="font-weight: bold;">Itineraire</span> 
+						<span
+							class="filter-container ui-input-icon-left"> <i
+							class="pi pi-search"></i> <p:inputText id="globalFilter"
+								onkeyup="PrimeFaces.debounce(() => PF('dtItineraire').filter())"
+								placeholder="Search" />
+						</span>
+					</div>
+				</f:facet>
+				
+				<p:ajax event="rowSelect" update=":form:deleteSelectedItineraire" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedItineraire" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedItineraire" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedItineraire" />
+				<p:ajax event="toggleSelect"
+					update=":form:deleteSelectedItineraire" />
+					
+				<p:column selectionMode="multiple" />
+				
+				<p:column headerText="id" filterBy="#{itineraire.id}"
+					sortBy="#{itineraire.id}">
+                #{itineraire.id}
+            </p:column>
+				<p:column headerText="distance Total" filterBy="#{itineraire.distancetotal}"
+					sortBy="#{itineraire.distancetotal}">
+                #{itineraire.distancetotal}
+            </p:column>
+				<p:column headerText="Duree total" filterBy="#{itineraire.dureetotal}"
+					sortBy="#{itineraire.dureetotal}">
+                #{itineraire.dureetotal}
+            </p:column>
+				<p:column headerText="Ville Depart" filterBy="#{itineraire.villeDep.nom}"
+					sortBy="#{itineraire.villeDep.nom}">
+                #{itineraire.villeDep.nom}
+            </p:column>
+				<p:column headerText="Ville Arrivee" filterBy="#{itineraire.villeArr.nom}"
+					sortBy="#{itineraire.villeArr.nom}">
+                #{itineraire.villeArr.nom}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{itineraireBean.prepareEdit(itineraire)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="PF('dlgItineraire').show();" />
+					<p:commandButton icon="pi pi-info" title="Détails"
+						actionListener="#{itineraireBean.detail(itineraire)}"
+						update=":detailDlg" styleClass="ui-button-info me-1"
+						oncomplete="PF('detailDlgWV').show();" />
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{itineraireBean.delete(itineraire)}"
+						update=":form:table" styleClass="ui-button-danger me-1">
+						<p:confirm header="supprimer" message="voulez-vous vraiement suprrimer cette itineraire"/>
+						</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			 <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+            <p:commandButton value="Yes" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+            <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+        </p:confirmDialog>
+		</h:form>
+
+		<!-- Dialog d'ajout -->
+		<p:dialog header="Itineraire" widgetVar="dlgItineraire"
+			modal="true" resizable="false" closable="true">
+			<h:form id="formDialog">
+				<div class="container">
+
+					<div class="row mb-1">
+					
+						<div class="form-group col">
+							<h:outputLabel value="Ville de Depart*" styleClass="form-label" />
+							<p:selectOneMenu
+								value="#{itineraireBean.currentItineraire.villeDep.id}"
+								required="true"
+								styleClass="d-block"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItem itemLabel="choisi ville de depart" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{itineraireBean.villes}" var="v"
+									itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							</p:selectOneMenu>
+						</div>
+
+						<div class="form-group col">
+							<h:outputLabel value="Ville d'arrivee*" styleClass="form-label" />
+							<p:selectOneMenu
+							required="true"
+							styleClass="d-block"
+								value="#{itineraireBean.currentItineraire.villeArr.id}"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItem itemLabel="choisi ville de depart" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{itineraireBean.villes}" var="v"
+									itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							</p:selectOneMenu>
+						</div>
+					</div>
+					
+					<div class="row mb-1">
+						<div class="form-group col">
+							<h:outputLabel for="distance" value="Distance*:"
+								styleClass="form-label" />
+							<p:inputNumber id="distance"
+								value="#{itineraireBean.currentItineraire.distancetotal}"
+								required="true" styleClass="form-control d-block" />
+						</div>
+
+						<div class="form-group col">
+							<h:outputLabel for="duree total" value="Duree Total*:"
+								styleClass="form-label" />
+							<p:inputText id="Nbreheur"
+								value="#{itineraireBean.currentItineraire.dureetotal}"
+								required="true" styleClass="form-control d-block" />
+						</div>
+					</div>
+
+					<div class="row mb-1">
+						<div class="form-group col">
+							<p:selectManyMenu
+								value="#{itineraireBean.selectedVilleDePassageIds}"  size="4"
+								required="true"
+								styleClass="d-block"
+								 filter="true" filterMatchMode="contains">
+								<f:selectItems value="#{itineraireBean.villes}" var="v"
+									itemLabel="#{v.nom}" itemValue="#{v.id}" />
+							</p:selectManyMenu>
+						</div>
+					</div>
+				</div>
+
+				<p:separator />
+
+				<p:commandButton value="Enregistrer" icon="pi pi-check"
+					actionListener="#{itineraireBean.ajouter}" update=":form:table"
+					oncomplete="if (!args.validationFailed) PF('dlgItineraire').hide();"
+					styleClass="ui-button-success me-2"  />
+
+				<p:commandButton value="Annuler" icon="pi pi-times"
+					onclick="PF('dlgItineraire').hide(); return false;" />
+			</h:form>
+			
+		</p:dialog>
+		   
+		<p:dialog widgetVar="detailDlgWV" id="detailDlg"
+		header="itineraire"
+		modal="true" 
+		styleClass="w-50"
+		resizable="false" 
+		closable="true"
+		
+		>
+		  <p>this is the datails of this itineraire!</p>
+		  <h:outputText value=" ville de depart: #{itineraireBean.currentItineraire.villeDep.nom}" styleClass="d-block"/>
+		  <h:outputText value=" ville d'arrivee: #{itineraireBean.currentItineraire.villeArr.nom}" styleClass="d-block"/>
+		  <h:outputText value=" Distance: #{itineraireBean.currentItineraire.distancetotal}" styleClass="d-block"/>
+		  <h:outputText value="Duree: #{itineraireBean.currentItineraire.dureetotal}" styleClass="d-block"/>
+		  
+		  <p:dataTable 
+		  value="#{itineraireBean.currentItineraire.villePassages}"
+		  var="ville"
+		  rows="3"
+		  scrollable="true"
+		  paginator="true"
+		  paginatorPosition="bottom"
+		  >
+		    <p:column headerText="id" >
+		       #{ville.id}
+		    </p:column>
+		    <p:column headerText="Nom">
+		       #{ville.nom}
+		    </p:column>
+		    <p:column headerText="pays">
+		      #{ville.pays.nom}
+		    </p:column>
+		  
+		  </p:dataTable>
+		</p:dialog>
+
+	</ui:define>
+</ui:composition>

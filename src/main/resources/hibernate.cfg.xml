@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+		"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+		"http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+		<property name="hibernate.connection.password">Pahsqlpsw221</property>
+		<property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/soutenancedb</property>
+		<property name="hibernate.connection.username">postgres</property>
+		<property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+		<!-- Pool de connexion -->
+		<property name="hibernate.connection.pool_size">10</property>
+
+		<!-- Afficher les requêtes SQL -->
+		<property name="hibernate.show_sql">true</property>
+
+		<!-- Création / mise à jour des tables -->
+		<property name="hibernate.hbm2ddl.auto">validate</property>
+
+		<!-- VOYAGE -->
+		<mapping class="com.sentrans.metier.voyage.Bagage" />
+		<mapping class="com.sentrans.metier.voyage.Etape" />
+		<mapping class="com.sentrans.metier.voyage.Facture" />
+		<mapping class="com.sentrans.metier.voyage.Itineraire" />
+		<mapping class="com.sentrans.metier.voyage.Pays" />
+		<mapping class="com.sentrans.metier.voyage.Qrcode" />
+		<mapping class="com.sentrans.metier.voyage.Ticket" />
+		<mapping class="com.sentrans.metier.voyage.TypeVoyage" />
+		<mapping class="com.sentrans.metier.voyage.VarieteTypeVoyage" />
+		<mapping class="com.sentrans.metier.voyage.Ville" />
+		<mapping class="com.sentrans.metier.voyage.Voyage" />
+		<mapping class="com.sentrans.metier.structure.Agence" />
+		
+		<!-- STRUCTURE -->
+		<mapping class="com.sentrans.metier.structure.Compagnie" />
+		<mapping class="com.sentrans.metier.structure.Horaire" />
+		<mapping class="com.sentrans.metier.structure.Service" />
+		<mapping class="com.sentrans.metier.structure.Structure" />
+		<mapping class="com.sentrans.metier.structure.TypeAgence" />
+		<mapping class="com.sentrans.metier.structure.TypeCompagnie" />
+		<mapping
+			class="com.sentrans.metier.structure.VarieteTypeCompagnie" />
+
+		<!-- TRANSPORT -->
+		<mapping class="com.sentrans.metier.transport.Caracteristiques" />
+		<mapping class="com.sentrans.metier.transport.MoyenTransport" />
+		<mapping class="com.sentrans.metier.transport.TypeMoyen" />
+
+		<!-- USERS -->
+		<mapping class="com.sentrans.metier.users.AgentCompagnie" />
+		<mapping class="com.sentrans.metier.users.Personne" />
+		<mapping class="com.sentrans.metier.users.Poste" />
+		<mapping class="com.sentrans.metier.users.Profil" />
+		<mapping class="com.sentrans.metier.users.Role" />
+		<mapping class="com.sentrans.metier.structure.VarieteTypeAgence" />
+		<mapping class="com.sentrans.metier.users.Voyageur" />
+		<mapping class="com.sentrans.metier.users.AgentVoyage" />
+		<mapping class="com.sentrans.metier.voyage.Accompagnant" />
+		
+
+
+	</session-factory>
+</hibernate-configuration>

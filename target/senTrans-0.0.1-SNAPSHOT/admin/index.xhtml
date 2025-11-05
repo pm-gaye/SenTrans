@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+<h:head>
+	<title>Dashboard</title>
+	
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"/>
+	<style>
+	.Moyen-table-header{
+	  display:flex;
+	  justify-content:space-between;
+	}
+	.sidebar{
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #212121;
+            padding: 20px 0;
+            padding:5px;
+            transition: all 0.3s;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.247);
+            font-family: system-ui;  
+	}
+	.mainContent{
+	margin-left: 250px;
+    padding: 20px;
+	overflow-y: auto;
+	}
+    .sidebar .nav-link {
+        margin-bottom:4px;
+        color: white;
+        border-radius: 6px;
+        transition: all 0.2s ease-in-out;
+    }
+    .sidebar .nav-link:hover {
+        background-color: #0d6efd;
+        color: white !important;
+    }
+    .sidebar .nav-link.active {
+        background-color: #0d6efd !important;
+        color: white !important;
+        font-weight: bold;
+    }
+</style>
+
+</h:head>
+
+<h:body>
+	<div class="container-fluid ">
+		
+			<!-- Sidebar -->
+			<div class=" sidebar bg-dark text-white vh-100">
+				<h4 class="p-3"><b>DashBoard</b></h4>
+				<hr/>
+			<ul class="nav flex-column">
+
+    <li class="nav-item">
+        <h:link outcome="/admin/index"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/index') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Compagnie
+        </h:link>
+    </li>
+    
+    <li class="nav-item">
+        <h:link outcome="/admin/voyageur"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/voyageur') ? 'nav-link active' : 'nav-link'}">
+            <i class="pi pi-users"></i>Voyageur
+        </h:link>
+    </li>
+
+     <li class="nav-item">
+        <h:link outcome="/admin/administrateurs"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/Administrateurs') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Administrateurs
+        </h:link>
+    </li>
+    <li class="nav-item">
+        <h:link outcome="/admin/Roles"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/Roles') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Roles
+        </h:link>
+    </li>
+    <li class="nav-item">
+        <h:link outcome="/admin/Permissions"
+                styleClass="#{fn:contains(facesContext.viewRoot.viewId,'/admin/permissions') ? 'nav-link active' : 'nav-link'}">
+            <i class="pe-1 bi bi-journal-check"></i>Permissions
+        </h:link>
+    </li>
+</ul>
+			
+			<div style="position:absolute;bottom=5px;">
+			<hr/>
+				#{loginBean.connectedPerson.login}
+				<p:commandButton 
+    				style="border-radius:5px"
+    				action="#{loginBean.logout}" 
+    				icon="pi pi-sign-out" 
+    				styleClass="ui-button-danger d-block" />
+			</div>
+
+			</div>
+
+			<!-- Main Content -->
+			<div class=" mainContent 100-vh">
+				<ui:insert name="content">
+               THIS IS THE COMPAGNIES!
+                
+                
+            </ui:insert>
+			</div>
+		
+	</div>
+</h:body>
+</html>

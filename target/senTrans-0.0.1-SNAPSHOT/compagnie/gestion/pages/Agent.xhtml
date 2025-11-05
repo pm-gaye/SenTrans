@@ -1,0 +1,260 @@
+<ui:composition template="/compagnie/gestion/template/layout.xhtml"
+	xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+	<ui:define name="content">
+
+		
+		<h:form id="form">
+		<p:toolbar style="margin-bottom:10px;">
+			<p:toolbarGroup align="left">
+				<p:commandButton value="Ajouter" icon="pi pi-plus"
+					actionListener="#{agentCompagnieBean.prepareAjout}"
+					update=":formDialog" oncomplete="PF('dlgAgent').show();"
+					styleClass="ui-button-success" />
+			</p:toolbarGroup>
+
+			<p:toolbarGroup align="right">
+				<p:commandButton value="#{agentCompagnieBean.deleteButtonText}" 
+					icon="pi pi-trash"
+					id="deleteSelectedAgent"
+					actionListener="#{agentCompagnieBean.supprimerSelection}"
+					update=":form:table" 
+					styleClass="ui-button-danger"
+					disabled="#{!agentCompagnieBean.hasSelection()}"
+					 >
+					<p:confirm header="Confirmation"
+						message="Voulez vous vraiment supprimer tout les agents?"
+						icon="pi pi-exclamation-triangle"
+						 />
+					</p:commandButton>
+			</p:toolbarGroup>
+		</p:toolbar>
+		
+			<p:dataTable id="table" paginator="true"
+			 rows="10"
+				value="#{agentCompagnieBean.listDesAgentCompagnies}" 
+				var="agent"
+				selectionRowMode="add" 
+				selectionMode="multiple"
+				selection="#{agentCompagnieBean.selection}"
+				rowKey="#{agent.id}"
+				scrollable="true"
+				widgetVar="dtAgent">
+				
+				  <f:facet name="Moyen-table-header">
+                <div class="agent-table-header">
+                    <span style="font-weight:bold;" >Agent de Compagnie</span>
+                    <span class="filter-container ui-input-icon-left"> <i class="pi pi-search"></i>
+                        <p:inputText id="globalFilter" onkeyup="PrimeFaces.debounce(() => PF('dtAgent').filter())" placeholder="Search" />
+                    </span>
+                </div>
+         </f:facet>
+         
+			<p:ajax event="rowSelect" update=":form:deleteSelectedAgent" />
+				<p:ajax event="rowUnselect" update=":form:deleteSelectedAgent" />
+				<p:ajax event="rowSelectCheckbox"
+					update=":form:deleteSelectedAgent" />
+				<p:ajax event="rowUnselectCheckbox"
+					update=":form:deleteSelectedAgent" />
+				<p:ajax event="toggleSelect" update=":form:deleteSelectedAgent" />
+
+                <p:column selectionMode="multiple" />
+				
+				<p:column headerText="id">
+                #{agent.id}
+            </p:column>
+				<p:column headerText="Nom">
+                #{agent.nom}
+            </p:column>
+				<p:column headerText="Prenom">
+                #{agentCompagnieBean.wordTruncate(agent.prenom,0,5)}
+            </p:column>
+				<p:column headerText="Poste">
+                #{agent.poste.libelle}
+            </p:column>
+				<p:column headerText="Login">
+				#{agentCompagnieBean.wordTruncate(agent.login,0,5)}
+            </p:column>
+				<p:column headerText="Matricule">
+                #{agent.matricule}
+            </p:column>
+				<p:column headerText="Sexe">
+                #{agent.sex}
+            </p:column>
+				<p:column headerText="Actions"
+					style="width:200px; text-align:center">
+					<p:commandButton icon="pi pi-pencil" title="Modifier"
+						actionListener="#{agentCompagnieBean.prepareEdit(agent)}"
+						update=":formDialog" styleClass="ui-button-warning me-1"
+						oncomplete="PF('dlgAgent').show();" />
+					<p:commandButton icon="pi pi-info" title="Détails"
+						actionListener="#{agentCompagnieBean.detail(agent)}"
+						update=":form:table" styleClass="ui-button-info me-1" />
+
+					<p:commandButton icon="pi pi-trash" title="Supprimer"
+						actionListener="#{agentCompagnieBean.delete(agent)}"
+						update=":form:table" styleClass="ui-button-danger me-1">
+						<p:confirm header="confirmation"
+							message="voulez-vous vraiment supprimer cett Agent?"
+							icon="pi pi-exclamation-triangle" />
+					</p:commandButton>
+				</p:column>
+			</p:dataTable>
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+				<p:commandButton value="Yes" type="button"
+					styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+				<p:commandButton value="No" type="button"
+					styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+			</p:confirmDialog>
+		</h:form>
+
+
+		<p:dialog header="Ajouter un Agent" widgetVar="dlgAgent"
+			modal="true" resizable="false" closable="true">
+			<div class="container">
+				<h:form id="formDialog">
+
+					<div class="row mb-1">
+						<div class="form-group col">
+							<h:outputLabel value="Prenom" styleClass="form-label" />
+							<p:inputText 
+							styleClass="form-control  d-block "
+							required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.prenom}"
+								 />
+						</div>
+						<div class="form-group col">
+							<h:outputLabel value="Nom" styleClass="form-label" />
+							<p:inputText 
+							styleClass="form-control d-block"
+							required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.nom}"
+								 />
+						</div>
+					</div>
+
+					<div class="row mb-1">
+						<div class="form-group col">
+							<h:outputLabel value="Login" styleClass="form-label" />
+							<p:inputText styleClass="form-control d-block"
+							required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.login}"
+								 />
+						</div>
+					</div>
+
+					<div class="row mb-1">
+					
+					<!-- 
+						<div class="form-group col">
+							<h:outputLabel value="Mot de Pass" styleClass="form-label" />
+							<h:inputSecret styleClass="form-control d-block"
+								value="#{agentCompagnieBean.currentAgentCompagnie.motdepass}" 
+								required="true"
+								/>
+						</div>
+					-->
+						<div class="form-group col">
+							<h:outputLabel value="Telephone" styleClass="form-label" />
+							<p:inputText styleClass="form-control d-block"
+								value="#{agentCompagnieBean.currentAgentCompagnie.telephone}"
+								required="true"
+								onkeypress="return event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57"
+
+								 />
+						</div>
+					</div>
+
+					<div class="row mb-1">
+					<div class="form-group col">
+							<h:outputLabel value="Poste" styleClass="form-label" />
+							<p:selectOneMenu styleClass="d-block"
+								required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.poste.id}"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItem itemLabel="Choisir le post" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{agentCompagnieBean.postes}" var="v"
+									itemLabel="#{v.libelle}" itemValue="#{v.id}" />
+							</p:selectOneMenu>
+						</div>
+						
+						<div class="form-group col">
+							<h:outputLabel value="Sexe" styleClass="form-label" />
+							<p:selectOneMenu  styleClass="d-block" id="sexe" 
+							value="#{agentCompagnieBean.currentAgentCompagnie.sex}"
+							required="true"
+								>
+								<f:selectItem itemLabel="Choisir le sexe" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItem itemLabel="Homme" itemValue="M" />
+								<f:selectItem itemLabel="Femme" itemValue="F" />
+							</p:selectOneMenu>
+						</div>
+						
+					</div>
+					
+					<div class="row mb-1">
+					<div class="form-group col">
+							<h:outputLabel value="Role" styleClass="form-label" />
+							<p:selectOneMenu
+								styleClass = "d-block form-control"
+								required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.role.id}"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItem itemLabel="Choisir le role" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{agentCompagnieBean.roles}" var="r"
+									itemLabel="#{r.nom}" itemValue="#{r.id}" />
+							</p:selectOneMenu>
+						</div>
+						
+						<div class="form-group col">
+							<h:outputLabel value="Profil" styleClass="form-label" />
+							<p:selectOneMenu styleClass="d-block  form-control"
+								required="true"
+								value="#{agentCompagnieBean.currentAgentCompagnie.profil.id}"
+								filter="true" filterMatchMode="startsWith">
+								<f:selectItem itemLabel="Choisir le role" itemValue=""
+									noSelectionOption="true" />
+								<f:selectItems value="#{agentCompagnieBean.profiles}" var="p"
+									itemLabel="#{p.libelle}" itemValue="#{p.id}" />
+							</p:selectOneMenu>
+						</div>
+						</div>
+					<p:separator />
+
+					<p:commandButton value="Enregistrer" icon="pi pi-check"
+						actionListener="#{agentCompagnieBean.ajouter}"
+						update=":form:table" 
+						oncomplete="if (!args.validationFailed) PF('dlgAgent').hide();"
+						styleClass="ui-button-success me-2" />
+
+					<p:commandButton value="Annuler" icon="pi pi-times"
+						onclick="PF('dlgAgent').hide(); return false;" />
+				</h:form>
+			</div>
+
+
+			<!--  
+        <h:panelGrid columns="2" cellpadding="5">
+
+            <h:outputLabel for="nom" value="Nom*:" />
+            <p:inputText id="nom" value="#{agentCompagnieBean.currentAgentCompagnie.nom}" required="true" />
+
+            <h:outputLabel for="prenom" value="Prenom*:" />
+            
+            <p:inputText id="nomAgence" value="#{agentCompagnieBean.currentAgentCompagnie.prenom}" required="true" />
+
+        </h:panelGrid>
+        
+        -->
+		</p:dialog>
+
+
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>QR Code</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #qrcode {
+            margin-top: 100px;
+        }
+    </style>
+</h:head>
+<h:body onload="window.print();">
+    <h:form>
+        <div id="qrcode">
+            <p:graphicImage value="#{reservationBean.qrCode}" cache="false"
+                            style="width:250px; height:250px;" />
+        </div>
+        
+    </h:form>
+</h:body>
+</html>
